@@ -1,0 +1,5145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="description" content="Subo Pramanik — Digital Marketing Executive, Performance Marketer, Social Media Manager and Graphic Designer based in Dhanbad, Jharkhand.">
+    <title>Subo Pramanik | Digital Marketing Portfolio</title>
+    <!-- Google Fonts for Opening Intro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: #ECEAE4;
+            color: #1a1a1a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: clip;
+            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.dark-mode {
+            background-color: #0e0e0d;
+            color: #f4f1ec;
+        }
+
+        /* Warm radial glow overlay when Dark Mode is active */
+        .bulb-cone-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle at 82% 14%, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.08) 35%, transparent 70%);
+            opacity: 0;
+            will-change: opacity;
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.dark-mode {
+            background-color: #0e0e0d;
+            color: #f4f1ec;
+        }
+
+        /* Warm radial glow overlay when Dark Mode is active */
+        .bulb-cone-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle at 82% 14%, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.08) 35%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        body.dark-mode .bulb-cone-glow {
+            opacity: 1;
+        }
+
+        /* Hanging Light Bulb Assembly */
+        .bulb-drop-container {
+            position: fixed;
+            top: -40px;
+            right: 4%;
+            z-index: 1100;
+            cursor: pointer;
+            user-select: none;
+            pointer-events: auto;
+            -webkit-tap-highlight-color: transparent;
+            transform: translate3d(0, -260px, 0);
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .bulb-swing-container {
+            transform-origin: 50% 40px;
+            transform: rotate(-14deg);
+            will-change: transform;
+        }
+
+        .bulb-pull-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            will-change: transform;
+        }
+
+        .bulb-cord-spacer {
+            width: 48px;
+            height: calc(clamp(28px, 6vh, 52px) + 40px);
+            pointer-events: none;
+        }
+
+        .bulb-cord-svg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1099;
+            overflow: visible;
+        }
+
+        #bulbCordPath {
+            fill: none;
+            stroke: #2b2b29;
+            stroke-width: 2.5px;
+            stroke-linecap: round;
+            transition: stroke 0.35s ease;
+        }
+
+        body.dark-mode #bulbCordPath {
+            stroke: #78756e;
+        }
+
+        .bulb-socket {
+            width: 16px;
+            height: 14px;
+            background: linear-gradient(180deg, #3f3f46, #18181b);
+            border-radius: 3px 3px 1px 1px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .bulb-glass {
+            position: relative;
+            width: 34px;
+            height: 40px;
+            border-radius: 50% 50% 45% 45%;
+            background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.8) 0%, rgba(214, 211, 209, 0.55) 100%);
+            border: 1px solid rgba(20, 20, 19, 0.22);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bulb-filament {
+            width: 10px;
+            height: 12px;
+            border: 1.5px solid #78716c;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bulb-filament {
+            width: 10px;
+            height: 12px;
+            border: 1.5px solid #78716c;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            transition: all 0.35s ease;
+        }
+
+        /* Lit Bulb State in Dark Mode */
+        body.dark-mode .bulb-glass {
+            background: radial-gradient(circle at 50% 42%, rgba(253, 224, 71, 0.95) 0%, rgba(245, 158, 11, 0.65) 55%, rgba(120, 53, 15, 0.35) 100%);
+            border-color: rgba(253, 224, 71, 0.6);
+            box-shadow: 0 0 24px rgba(251, 191, 36, 0.55), 0 0 60px rgba(245, 158, 11, 0.28);
+        }
+
+        body.dark-mode .bulb-filament {
+            border-color: #fef08a;
+            box-shadow: 0 0 8px #fde047;
+        }
+
+        /* Dark Mode Portfolio Adaptations */
+        .brand-mark,
+        .carousel-slide h1,
+        .timeline-headline,
+        .timeline-year,
+        .job-title,
+        .proof-item strong,
+        .date-range,
+        .counter {
+            transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .local-time,
+        .btn-light,
+        .menu-btn,
+        .nav-drawer,
+        .tools-modal,
+        .floating-frame,
+        .proof-strip,
+        .wall-baseboard {
+            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.dark-mode .brand-mark,
+        body.dark-mode .carousel-slide h1,
+        body.dark-mode .timeline-headline,
+        body.dark-mode .timeline-year,
+        body.dark-mode .job-title,
+        body.dark-mode .proof-item strong,
+        body.dark-mode .date-range,
+        body.dark-mode .counter {
+            color: #f4f1ec;
+        }
+
+        body.dark-mode .local-time,
+        body.dark-mode .btn-light {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.14);
+            color: #f4f1ec;
+        }
+
+        body.dark-mode .menu-btn {
+            background: #1c1c1a;
+            border-color: rgba(255, 255, 255, 0.14);
+            color: #f4f1ec;
+        }
+
+        body.dark-mode .nav-drawer,
+        body.dark-mode .room-view,
+        body.dark-mode .tools-modal {
+            background-color: #141413;
+            color: #f4f1ec;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .arched-door-interior {
+            background:
+                radial-gradient(circle at 50% 18%, rgba(251, 191, 36, 0.34) 0%, rgba(245, 158, 11, 0.14) 38%, transparent 72%),
+                #141210;
+            color: #f4f1ec;
+            box-shadow:
+                inset 0 18px 36px rgba(251, 191, 36, 0.18),
+                inset 0 0 28px rgba(0, 0, 0, 0.75);
+        }
+
+        body.dark-mode .room-view {
+            background-color: #141210;
+            background-image: radial-gradient(circle at 50% 8%, rgba(251, 191, 36, 0.18) 0%, rgba(245, 158, 11, 0.06) 35%, transparent 68%);
+            color: #f4f1ec;
+        }
+
+        body.dark-mode .room-view h2,
+        body.dark-mode .room-view h3,
+        body.dark-mode .room-view .metric-value,
+        body.dark-mode .room-view .stat-box strong,
+        body.dark-mode .room-view .mini-stats strong,
+        body.dark-mode .room-view .process-step span,
+        body.dark-mode .room-view .stack-tag,
+        body.dark-mode .room-view .filter-btn {
+            color: #f4f1ec;
+        }
+
+        body.dark-mode .room-view p,
+        body.dark-mode .room-view li,
+        body.dark-mode .room-view .metric-label,
+        body.dark-mode .room-view .room-badge,
+        body.dark-mode .room-view .card-index,
+        body.dark-mode .room-view .case-foot,
+        body.dark-mode .room-view .stat-box span,
+        body.dark-mode .room-view .mini-stats small,
+        body.dark-mode .room-view .process-step b,
+        body.dark-mode .room-view .creative-caption p {
+            color: #c7c2ba;
+        }
+
+        body.dark-mode .room-view .metric-card,
+        body.dark-mode .room-view .project-card,
+        body.dark-mode .room-view .case-feature,
+        body.dark-mode .room-view .case-card,
+        body.dark-mode .room-view .work-wide,
+        body.dark-mode .room-view .creative-item,
+        body.dark-mode .room-view .process-step,
+        body.dark-mode .room-view .stack-tag,
+        body.dark-mode .room-view .filter-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        body.dark-mode .room-view .stat-box,
+        body.dark-mode .room-view .work-type {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: #e7cf8e;
+        }
+
+        body.dark-mode .room-view .filter-btn.active {
+            background: #f4f1ec;
+            color: #141210;
+            border-color: #f4f1ec;
+        }
+
+        body.dark-mode .room-view .back-btn {
+            background: rgba(28, 26, 24, 0.9);
+            border-color: rgba(255, 255, 255, 0.18);
+            color: #f4f1ec;
+        }
+
+        body.dark-mode .room-view .back-btn:hover {
+            background: #262320;
+        }
+
+        body.dark-mode .nav-link-item,
+        body.dark-mode .floating-frame,
+        body.dark-mode .proof-strip {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+            color: #f4f1ec;
+        }
+
+        body.dark-mode .frame-content,
+        body.dark-mode .job-details li {
+            color: #d6d3cd;
+        }
+
+        body.dark-mode .btn-dark {
+            background-color: #f4f1ec;
+            color: #0e0e0d;
+        }
+
+        body.dark-mode .arrow-circle {
+            background-color: #0e0e0d;
+            color: #f4f1ec;
+        }
+
+        body.dark-mode .image-container {
+            background: radial-gradient(circle at 50% 60%, rgba(251, 191, 36, 0.12) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 72%);
+        }
+
+        body.dark-mode .wall-baseboard {
+            background: linear-gradient(180deg, #272725 0%, #1c1c1a 65%, #121211 100%);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 820px) {
+            body.dark-mode .timeline-left {
+                background-color: #0e0e0d;
+                border-bottom-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        body.dark-mode .date-counter {
+            border-bottom-color: rgba(244, 241, 236, 0.28);
+        }
+
+        body.dark-mode .timeline::before {
+            background-color: rgba(244, 241, 236, 0.12);
+        }
+
+        body.dark-mode #timeline-progress {
+            background-color: #f4f1ec;
+        }
+
+        /* Header Styles */
+        .header {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-mark {
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            color: #1a1a1a;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-mark span {
+            color: #705850;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 48px;
+        }
+
+        .local-time {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 11px 18px;
+            border-radius: 30px;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .menu-btn {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #1a1a1a;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease;
+        }
+
+        .menu-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Slide-Out Hamburger Navigation Drawer */
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 26, 26, 0.35);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 90;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(340px, 86vw);
+            height: 100vh;
+            background-color: #ECEAE4;
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 12px 0 36px rgba(0, 0, 0, 0.12);
+            padding: 28px 28px 36px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: translateX(-100%);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 100;
+        }
+
+        .nav-drawer.active {
+            transform: translateX(0);
+        }
+
+        .nav-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-drawer-title {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #705850;
+            font-weight: 600;
+        }
+
+        .nav-close-btn {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #1a1a1a;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .nav-link-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: background 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .nav-link-item:hover {
+            background: #ffffff;
+            transform: translateX(-3px);
+        }
+
+        .nav-drawer-footer {
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            color: #705850;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero-container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 10px 24px 0 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .status {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            color: #705850;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .status .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #705850;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .greeting {
+            font-size: clamp(2.6rem, 8vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+
+        .sub-greeting {
+            color: #8e8d8a;
+            font-weight: 500;
+            font-size: clamp(1.5rem, 4.8vw, 2rem);
+            display: block;
+            margin-top: 6px;
+            line-height: 1.25;
+        }
+
+        /* 3D Perspective for the upward/backward notepad flip */
+        .calendar-container {
+            perspective: 1600px;
+            transform: perspective(600px) rotateY(-12deg);
+            transform-style: preserve-3d;
+            margin-top: 4px;
+            margin-bottom: 32px;
+            margin-left: -16px;
+        }
+
+        .fold-panel {
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+        }
+
+        .fold-panel.falling {
+            transform: rotateX(180deg);
+            opacity: 0;
+        }
+
+        /* Realistic 3D metallic spiral wire ring & punched hole */
+        .spiral-unit {
+            position: relative;
+            width: 16px;
+            height: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .ring-hole {
+            position: absolute;
+            bottom: 0;
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #3a3a3a 0%, #1a1a1a 65%, #0c0c0c 100%);
+            box-shadow:
+                inset 0 1.5px 2px rgba(0, 0, 0, 0.9),
+                0 1px 0 rgba(255, 255, 255, 0.8);
+            z-index: 1;
+        }
+
+        .spiral-wire {
+            position: relative;
+            width: 15px;
+            height: 21px;
+            z-index: 2;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.32));
+        }
+
+        /* Soft drop shadow for the whole stack */
+        .backplate-shadow {
+            background: rgba(0, 0, 0, 0.24);
+            filter: blur(18px);
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.26), 0 10px 24px rgba(0, 0, 0, 0.16);
+        }
+
+        /* Call to Action Buttons */
+        .cta-buttons {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border-radius: 40px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-dark {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding-right: 8px;
+            gap: 12px;
+        }
+
+        .arrow-circle {
+            background-color: #fff;
+            color: #1a1a1a;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+        }
+
+        .btn-light {
+            background-color: rgba(255, 255, 255, 0.55);
+            color: #1a1a1a;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        /* Profile Image Container */
+        .image-container {
+            width: 100%;
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 60%, #EAE3D8 0%, rgba(234, 227, 216, 0.45) 45%, transparent 72%);
+            border: none;
+            box-shadow: none;
+        }
+
+        .profile-img {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            display: block;
+            filter: grayscale(100%) contrast(1.08);
+            mix-blend-mode: multiply;
+            border-radius: 18px 18px 0 0;
+        }
+
+        /* Floating Frame & Page Container below Main Image */
+        .page-container {
+            position: relative;
+            width: 100%;
+            margin-top: -18px;
+            margin-bottom: 12px;
+            z-index: 5;
+        }
+
+        .hero-background {
+            height: 16px;
+            width: 100%;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .floating-frame {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 16px 22px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+            margin-top: -12px;
+        }
+
+        .frame-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #1a1a1a;
+        }
+
+        .scroll-link {
+            color: #705850;
+            cursor: pointer;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .scroll-link:hover {
+            color: #1a1a1a;
+            transform: translateY(1px);
+        }
+
+        /* Line-Reveal Typography Component ("Knock, knock. Open the door.") */
+        .knock-text-container {
+            width: 100%;
+            margin-top: 28px;
+            margin-bottom: 4px;
+        }
+
+        .knock-text-container h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            line-height: 0.98;
+            letter-spacing: -0.04em;
+            color: #1a1a1a;
+            margin: 0;
+            cursor: default;
+        }
+
+        body.dark-mode .knock-text-container h1 {
+            color: #f4f1ec;
+        }
+
+        .line-wrapper {
+            display: block;
+            overflow: hidden;
+        }
+
+        .animate-text {
+            display: block;
+            opacity: 0;
+            transform: translate3d(-24px, 100%, 0);
+            clip-path: inset(0 100% 0 0);
+            will-change: transform, clip-path, opacity;
+        }
+
+        .knock-text-container.is-visible .animate-text {
+            animation: magicReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .knock-text-container.is-visible .line-2 {
+            animation-delay: 0.18s;
+        }
+
+        @keyframes magicReveal {
+            0% {
+                opacity: 0;
+                transform: translate3d(-24px, 100%, 0);
+                clip-path: inset(0 100% 0 0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+                clip-path: inset(0 0% 0 0);
+            }
+        }
+
+        .knock-text-container h1 span span {
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .knock-text-container h1:hover span span {
+            color: #555555;
+        }
+
+        body.dark-mode .knock-text-container h1:hover span span {
+            color: #a8a29e;
+        }
+
+        .magic-word {
+            transition: text-shadow 0.4s ease, color 0.4s ease;
+            transform-origin: center bottom;
+        }
+
+        .knock-text-container.is-visible .magic-word {
+            animation: doubleKnockShimmer 4.2s ease-in-out 1.1s infinite;
+        }
+
+        @keyframes doubleKnockShimmer {
+            0%, 72%, 100% {
+                transform: translateX(0) scale(1);
+                color: inherit;
+                text-shadow: none;
+            }
+            76% {
+                transform: translateX(3px) scale(1.03);
+                color: #b45309;
+                text-shadow: 0 0 18px rgba(245, 158, 11, 0.32);
+            }
+            80% {
+                transform: translateX(0) scale(1);
+            }
+            84% {
+                transform: translateX(3px) scale(1.03);
+                color: #d97706;
+                text-shadow: 0 0 22px rgba(251, 191, 36, 0.42);
+            }
+            90% {
+                transform: translateX(0) scale(1);
+                color: inherit;
+                text-shadow: none;
+            }
+        }
+
+        body.dark-mode .knock-text-container.is-visible .magic-word {
+            animation: doubleKnockShimmerDark 4.2s ease-in-out 1.1s infinite;
+        }
+
+        @keyframes doubleKnockShimmerDark {
+            0%, 72%, 100% {
+                transform: translateX(0) scale(1);
+                color: inherit;
+                text-shadow: none;
+            }
+            76% {
+                transform: translateX(3px) scale(1.03);
+                color: #fbbf24;
+                text-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+            }
+            80% {
+                transform: translateX(0) scale(1);
+            }
+            84% {
+                transform: translateX(3px) scale(1.03);
+                color: #fde047;
+                text-shadow: 0 0 26px rgba(253, 224, 71, 0.55);
+            }
+            90% {
+                transform: translateX(0) scale(1);
+                color: inherit;
+                text-shadow: none;
+            }
+        }
+
+        .knock-text-container h1:hover .magic-word {
+            color: #000000;
+            text-shadow: 0 0 20px rgba(26, 26, 26, 0.15);
+        }
+
+        body.dark-mode .knock-text-container h1:hover .magic-word {
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(244, 241, 236, 0.25);
+        }
+
+        /* Synced Carousel Slide Header */
+        .carousel-slide {
+            width: 100%;
+            max-width: 800px;
+            border-top: none;
+            padding-top: 24px;
+            margin-top: 24px;
+        }
+
+        .carousel-slide h1 {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: 500;
+            color: #1a1a1a;
+            margin: 0 0 12px 0;
+            letter-spacing: -0.02em;
+            line-height: 1.08;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .carousel-slide .subtitle {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #705850;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin: 0 0 36px 0;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .carousel-slide .indicators {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .carousel-slide .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #c4c2bd;
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .carousel-slide .dot.active {
+            width: 28px;
+            height: 10px;
+            background-color: #1a1a1a;
+            border-radius: 20px;
+        }
+
+        /* 3D Arched Door Section */
+        .doors-section {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 100vw;
+            min-height: 520px;
+            border-top: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .door-carousel-viewport {
+            width: 100%;
+            flex: 1;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+            position: relative;
+            background: transparent;
+        }
+
+        .wall {
+            flex: 1;
+            display: flex;
+            align-items: flex-end;
+            gap: 80px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            padding: 40px 0 0 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .wall::-webkit-scrollbar {
+            display: none;
+        }
+
+        .wall-baseboard {
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #ebe7df 65%, #dcd7cd 100%);
+            border-top: 2px solid #e2ddd4;
+            border-bottom: 1px solid #c5bfb4;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+            position: relative;
+            z-index: 1;
+        }
+
+        .door-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
+        }
+
+        .arched-door-frame {
+            width: 195px;
+            height: 450px;
+            position: relative;
+            perspective: 1200px;
+            cursor: pointer;
+            pointer-events: auto;
+            overflow: hidden;
+            transform-origin: 50% 45%;
+            transform: translate3d(0, 0, 0) scale(1);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            will-change: transform, opacity;
+            transition: transform 0.95s cubic-bezier(0.33, 0, 0.2, 1), opacity 0.75s ease;
+        }
+
+        /* Subtle warm under-door light leak when closed */
+        .arched-door-frame::after {
+            content: "";
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: -3px;
+            height: 6px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.65) 0%, rgba(245, 158, 11, 0.28) 55%, transparent 85%);
+            box-shadow: 0 2px 12px rgba(245, 158, 11, 0.35);
+            filter: blur(1.5px);
+            pointer-events: none;
+            z-index: 4;
+            transition: opacity 0.4s ease, background 0.4s ease, box-shadow 0.4s ease, height 0.4s ease, bottom 0.4s ease;
+        }
+
+        body.dark-mode .arched-door-frame::after {
+            height: 8px;
+            bottom: -4px;
+            background: radial-gradient(ellipse at center, rgba(253, 224, 71, 0.85) 0%, rgba(245, 158, 11, 0.45) 55%, transparent 90%);
+            box-shadow: 0 3px 18px rgba(251, 191, 36, 0.55), 0 0 26px rgba(245, 158, 11, 0.35);
+            filter: blur(2px);
+        }
+
+        .arched-door-frame.is-open::after {
+            opacity: 0;
+        }
+
+        .arched-door-interior {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 0;
+            border-top-left-radius: 132px;
+            border-top-right-radius: 132px;
+            background:
+                radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.28) 0%, rgba(245, 158, 11, 0.14) 38%, #F4EFE6 80%);
+            background-color: #F4EFE6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a1a;
+            text-align: center;
+            box-shadow:
+                inset 0 24px 42px rgba(251, 191, 36, 0.22),
+                inset 0 0 24px rgba(180, 120, 40, 0.14);
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease, background 0.4s ease, background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+            filter: brightness(1);
+            pointer-events: none;
+        }
+
+        .arched-door-interior span {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .arched-door {
+            width: 100%;
+            height: 450px;
+            background-color: #4a3143;
+            background-image: linear-gradient(90deg, rgba(255,255,255,0.03) 50%, transparent 50%);
+            background-size: 6px 100%;
+            border-top-left-radius: 132px;
+            border-top-right-radius: 132px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .door-navy { background-color: #1d2d44; }
+        .door-plum { background-color: #4a3143; }
+        .door-emerald { background-color: #1f3a2e; }
+        .door-terracotta { background-color: #7c3a2d; }
+
+        .door-nameplate {
+            position: absolute;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 136px;
+            padding: 6px 10px;
+            background: linear-gradient(145deg, #e7cf8e 0%, #c9a354 55%, #9c7934 100%);
+            border: 1px solid rgba(58, 42, 14, 0.45);
+            border-radius: 4px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+            text-align: center;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #1c150c;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .door-panel-top {
+            width: 72%;
+            height: 155px;
+            margin-top: 42px;
+            border-top-left-radius: 90px;
+            border-top-right-radius: 90px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .door-panel-bottom {
+            width: 72%;
+            height: 165px;
+            margin-top: 22px;
+            border-radius: 6px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .handle-assembly {
+            position: absolute;
+            right: 16px;
+            top: 52%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+        }
+
+        .keyhole-plate {
+            width: 14px;
+            height: 44px;
+            background: linear-gradient(145deg, #e7cf8e 0%, #b38b40 55%, #7a5c24 100%);
+            border-radius: 7px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 8px;
+        }
+
+        .keyhole {
+            position: relative;
+            width: 5px;
+            height: 11px;
+            background: radial-gradient(circle at 50% 35%, #fef08a 0%, #f59e0b 65%, #b45309 100%);
+            border-radius: 50% 50% 2px 2px;
+            box-shadow:
+                0 0 8px rgba(251, 191, 36, 0.65),
+                0 0 16px rgba(245, 158, 11, 0.35);
+            transition: opacity 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+        }
+
+        .keyhole::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            transform: translate(-50%, -45%);
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.45) 0%, rgba(245, 158, 11, 0.15) 45%, transparent 75%);
+            pointer-events: none;
+            transition: opacity 0.4s ease, background 0.4s ease, width 0.4s ease, height 0.4s ease;
+        }
+
+        body.dark-mode .keyhole {
+            background: radial-gradient(circle at 50% 35%, #fef9c3 0%, #fbbf24 60%, #d97706 100%);
+            box-shadow:
+                0 0 12px rgba(253, 224, 71, 0.9),
+                0 0 26px rgba(245, 158, 11, 0.6);
+        }
+
+        body.dark-mode .keyhole::after {
+            width: 34px;
+            height: 34px;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.65) 0%, rgba(245, 158, 11, 0.25) 48%, transparent 78%);
+        }
+
+        .arched-door-frame.is-open .keyhole {
+            background: #1a1510;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .arched-door-frame.is-open .keyhole::after {
+            opacity: 0;
+        }
+
+        .lever {
+            position: absolute;
+            top: 10px;
+            right: 4px;
+            width: 30px;
+            height: 7px;
+            background: linear-gradient(180deg, #f3dfa2 0%, #c29a4b 60%, #876628 100%);
+            border-radius: 4px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+            transform-origin: 90% center;
+            transition: transform 0.25s ease;
+        }
+
+        .arched-door-frame.is-pressing .lever,
+        .arched-door-frame.handle-pressed .lever {
+            transform: translateY(2px) rotate(-35deg);
+        }
+
+        .arched-door-frame.is-open .arched-door {
+            transform: rotateY(75deg);
+        }
+
+        .arched-door-frame.is-open .arched-door-interior {
+            filter: brightness(1.08);
+        }
+
+        .arched-door-frame.entering {
+            transform: translate3d(0, 0, 0) scale(3.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.95s cubic-bezier(0.33, 0, 0.2, 1), opacity 0.75s ease;
+        }
+
+        .arched-door-frame.entering .arched-door-interior {
+            transform: scale(1.12);
+        }
+
+        /* Dedicated Full-Screen Skill Room */
+        .room-view {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #F4EFE6;
+            background-image: radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.28) 0%, rgba(245, 158, 11, 0.14) 38%, #F4EFE6 80%);
+            color: #1a1a1a;
+            padding: 88px 24px 64px 24px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(0, 0, 0) scale(0.96);
+            will-change: opacity, transform;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease, background-color 0.4s ease, background-image 0.4s ease, color 0.4s ease;
+            z-index: 1000;
+        }
+
+        .room-view.active {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate3d(0, 0, 0) scale(1);
+            z-index: 1000;
+        }
+
+        .room-view.active {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+            z-index: 1000;
+        }
+
+        /* 3D Coverflow Slider for Creative & Design Room */
+        .coverflow-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 12px;
+        }
+
+        .coverflow-stage {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 420px;
+            perspective: 1200px;
+            overflow: hidden;
+            touch-action: pan-y;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .coverflow-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .coverflow-slide {
+            position: absolute;
+            width: 280px;
+            height: 370px;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            cursor: pointer;
+            background: var(--card-bg, #1e1e1e);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            visibility: visible;
+        }
+
+        .coverflow-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        .coverflow-thumb {
+            width: 100%;
+            height: 290px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            box-sizing: border-box;
+            overflow: hidden;
+            background: #141414;
+        }
+
+        .coverflow-thumb img {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            opacity: 1;
+            visibility: visible;
+            border-radius: 8px;
+        }
+
+        .coverflow-caption {
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            background: #181818;
+            color: #f4f1ec;
+        }
+
+        .coverflow-caption h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin: 0 0 2px 0;
+            color: #ffffff;
+        }
+
+        .coverflow-caption p {
+            font-size: 0.76rem;
+            color: #a8a29e;
+            margin: 0;
+        }
+
+        .coverflow-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            z-index: 10;
+        }
+
+        .coverflow-arrow {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            background: rgba(255, 255, 255, 0.85);
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .coverflow-arrow:hover {
+            background: #ffffff;
+            transform: scale(1.06);
+        }
+
+        body.dark-mode .coverflow-arrow {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #f4f1ec;
+        }
+
+        .coverflow-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .coverflow-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .coverflow-dot.active {
+            width: 24px;
+            background: #1a1a1a;
+        }
+
+        body.dark-mode .coverflow-dot {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        body.dark-mode .coverflow-dot.active {
+            background: #f4f1ec;
+        }
+
+        .room-view.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .room-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .room-header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #b5b2ad;
+            margin-bottom: 28px;
+        }
+
+        .room-badge {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #705850;
+            font-weight: 600;
+            display: block;
+        }
+
+        .room-header h2 {
+            margin: 0;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1a1a1a;
+        }
+
+        .room-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .stack-tag {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: #1a1a1a;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 22px;
+            left: 24px;
+            z-index: 60;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            padding: 11px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #1a1a1a;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            transition: background 0.25s ease, transform 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: #ffffff;
+        }
+
+        .back-btn:active {
+            transform: scale(0.96);
+        }
+
+        .room-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .metric-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #705850;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.88);
+            border-color: rgba(0, 0, 0, 0.18);
+        }
+
+        .project-tag {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            color: #705850;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .project-card h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .project-card p {
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: #444;
+        }
+
+        /* Sticky Scroll-Stacking Cards inside Social Media Room */
+        .room-scroll-hint {
+            text-align: center;
+            color: #705850;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+            opacity: 0.85;
+        }
+
+        .room-stack-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+            padding-top: 1rem;
+            padding-bottom: 50vh;
+        }
+
+        .room-stack-card {
+            background-color: #141414;
+            border: 1px solid #222222;
+            border-radius: 0.85rem;
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            position: sticky;
+            top: 16vh;
+            opacity: 1;
+            overflow: hidden;
+            transform-origin: center top;
+            will-change: transform, filter, opacity;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .room-stack-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background-color: #4ade80;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .room-stack-card:hover {
+            border-color: rgba(74, 222, 128, 0.45);
+            box-shadow: 0 12px 30px -10px rgba(74, 222, 128, 0.12);
+        }
+
+        .room-stack-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .room-stack-num {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            color: #4ade80;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        .room-stack-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .room-stack-desc {
+            font-size: 0.9rem;
+            color: #999999;
+            line-height: 1.55;
+            font-weight: 400;
+        }
+
+        .section-kicker {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #705850;
+            margin-bottom: 10px;
+        }
+
+        /* Proof Strip */
+        .proof-strip {
+            width: 100%;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            background: rgba(255, 255, 255, 0.42);
+            padding: 28px 24px;
+        }
+
+        .proof-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 20px;
+        }
+
+        .proof-item strong {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .proof-item span {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            color: #705850;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Case Studies & Creative Gallery inside Rooms */
+        .case-feature {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 22px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        .card-index {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #705850;
+            margin-bottom: 8px;
+        }
+
+        .case-main h3 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .case-main p {
+            font-size: 0.94rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 14px;
+        }
+
+        .case-main ul {
+            padding-left: 18px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .case-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            align-content: start;
+        }
+
+        .stat-box {
+            background: #ECEAE4;
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .stat-box span {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.7rem;
+            color: #705850;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .case-foot {
+            grid-column: 1 / -1;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            color: #705850;
+            letter-spacing: 0.08em;
+            padding-top: 6px;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .case-card {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .case-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .case-card h3 span {
+            color: #705850;
+            font-weight: 500;
+        }
+
+        .mini-stats {
+            display: flex;
+            gap: 20px;
+            padding: 8px 0;
+        }
+
+        .mini-stats strong {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .mini-stats small {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.7rem;
+            color: #705850;
+            text-transform: uppercase;
+        }
+
+        .work-wide {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 18px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .work-wide h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .work-wide p {
+            font-size: 0.92rem;
+            color: #444;
+            line-height: 1.55;
+        }
+
+        .work-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .filter-btn {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            background: rgba(255, 255, 255, 0.6);
+            color: #1a1a1a;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active {
+            background: #1a1a1a;
+            color: #fff;
+            border-color: #1a1a1a;
+        }
+
+        .creative-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .creative-item {
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .creative-item.hidden {
+            display: none;
+        }
+
+        .creative-thumb {
+            width: 100%;
+            height: 280px;
+            background: #dcd8cf;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .creative-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .creative-item:hover .creative-thumb img {
+            transform: scale(1.03);
+        }
+
+        /* Staggered Slide-Up Reveal for Creative & Design Cards */
+        @keyframes creativeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #roomView.active .creative-item {
+            animation: creativeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        #roomView.active .creative-item:nth-child(1) { animation-delay: 0s; }
+        #roomView.active .creative-item:nth-child(2) { animation-delay: 0.15s; }
+        #roomView.active .creative-item:nth-child(3) { animation-delay: 0.3s; }
+        #roomView.active .creative-item:nth-child(4) { animation-delay: 0.45s; }
+
+        /* Full-Screen Click-to-Zoom Lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+            z-index: 150;
+        }
+
+        .lightbox-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: min(92vw, 900px);
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transform: scale(0.94);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .lightbox-overlay.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 14px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            background: #141414;
+        }
+
+        .lightbox-caption {
+            color: #f4f1ec;
+            font-size: 0.92rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 22px;
+            right: 24px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: scale(1.06);
+        }
+
+        .creative-caption {
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .creative-caption h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .creative-caption p {
+            font-size: 0.86rem;
+            color: #555;
+            line-height: 1.45;
+        }
+
+        .work-type {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.68rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #ECEAE4;
+            color: #705850;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .process-step {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .process-step b {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            color: #705850;
+            margin-bottom: 6px;
+        }
+
+        .process-step span {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .framework-box {
+            background: #1a1a1a;
+            color: #ECEAE4;
+            border-radius: 20px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .framework-box h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .framework-box h3 span {
+            color: #b8a99f;
+        }
+
+        .framework-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+        }
+
+        .framework-items p {
+            font-size: 0.9rem;
+            color: #e2ddd4;
+        }
+
+        .framework-items b {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            color: #e7cf8e;
+            margin-right: 6px;
+        }
+
+        /* Sticky Timeline Resume Section */
+        .timeline-container {
+            display: flex;
+            align-items: flex-start;
+            width: 100vw;
+            max-width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            padding: 40px 24px 20px 24px;
+            box-sizing: border-box;
+        }
+
+        .timeline-left {
+            width: 45%;
+            padding: 40px 32px 40px 0;
+            position: sticky;
+            top: 0;
+            align-self: flex-start;
+            box-sizing: border-box;
+        }
+
+        .timeline-left {
+            width: 45%;
+            padding: 40px 32px 40px 12px;
+            position: sticky;
+            top: 0;
+            align-self: flex-start;
+        }
+
+        .sticky-content {
+            position: relative;
+            overflow: visible;
+        }
+
+        .story-tag {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #705850;
+            margin-bottom: 14px;
+        }
+
+        .timeline-headline {
+            font-size: clamp(1.75rem, 3.5vw, 2.2rem);
+            color: #1a1a1a;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+            line-height: 1.15;
+        }
+
+        .timeline-year {
+            font-size: clamp(3.5rem, 7vw, 5.5rem);
+            color: #1a1a1a;
+            font-weight: 800;
+            line-height: 1.05;
+            padding-inline: 4px;
+            margin-bottom: 26px;
+            letter-spacing: -0.03em;
+            overflow: visible;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .date-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 10px;
+            box-sizing: border-box;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .fade-update {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        .date-range {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            color: #1a1a1a;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        .counter {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .timeline-right {
+            width: 55%;
+            padding: 40px 0 40px 32px;
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background-color: #c9c6be;
+        }
+
+        #timeline-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 0px;
+            background-color: #111111;
+            z-index: 2;
+            pointer-events: none;
+            will-change: height;
+            transition: height 0.08s linear;
+        }
+
+        #sliding-dot {
+            position: absolute;
+            left: -7px;
+            top: 0px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #16a34a;
+            z-index: 5;
+            pointer-events: none;
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+            will-change: transform;
+            transition: transform 0.08s linear;
+        }
+
+        #sliding-dot {
+            position: absolute;
+            left: -7px;
+            top: 0px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #16a34a;
+            z-index: 5;
+            pointer-events: none;
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.16);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 52px;
+            opacity: 0.42;
+            cursor: pointer;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            display: none;
+        }
+
+        .date-tag {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: #705850;
+        }
+
+        .job-title {
+            font-size: 1.35rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .company {
+            font-size: 0.92rem;
+            color: #605e5a;
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .job-details {
+            list-style-type: none;
+        }
+
+        .job-details li {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 16px;
+            color: #4a4844;
+        }
+
+        .job-details li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #705850;
+        }
+
+        .timeline-item.active {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .brand-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .brand-pill {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.74rem;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: #1a1a1a;
+        }
+
+        @media (max-width: 820px) {
+            .timeline-container {
+                flex-direction: column;
+                width: 100vw;
+                max-width: 100vw;
+                margin-left: calc(50% - 50vw);
+                margin-right: calc(50% - 50vw);
+                padding: 24px 0;
+                box-sizing: border-box;
+            }
+
+            .timeline-left {
+                width: 100vw;
+                margin-left: calc(50% - 50vw);
+                margin-right: calc(50% - 50vw);
+                padding: 18px 20px 14px 20px;
+                position: sticky;
+                top: 0;
+                background-color: #ECEAE4;
+                z-index: 10;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+                box-sizing: border-box;
+            }
+
+            .timeline-year {
+                font-size: 3.2rem;
+                margin-bottom: 10px;
+            }
+
+            .timeline-right {
+                width: 100%;
+                padding: 28px 20px 20px 20px;
+                box-sizing: border-box;
+            }
+        }
+
+        /* Contact Section & Dark Rounded Footer */
+        .dark-footer-wrap {
+            width: 100%;
+            background-color: #121212;
+            color: #f5f5f3;
+            margin-top: 40px;
+            padding: 64px 0 0 0;
+            border-top-left-radius: 36px;
+            border-top-right-radius: 36px;
+        }
+
+        .contact-section {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px 56px 24px;
+        }
+
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            user-select: none;
+        }
+
+        .availability-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #52a15c;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.88); }
+        }
+
+        .availability-text {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #a3a3a3;
+        }
+
+        .dark-headline {
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: #f5f5f3;
+            margin-bottom: 10px;
+        }
+
+        .dark-subheadline {
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            color: #737373;
+            margin-bottom: 20px;
+        }
+
+        .dark-location {
+            font-size: 0.95rem;
+            color: #a3a3a3;
+            margin-bottom: 28px;
+        }
+
+        .dark-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 44px;
+        }
+
+        .dark-btn-primary {
+            background-color: #f5f5f3;
+            color: #121212;
+            padding: 14px 26px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .dark-btn-primary:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .dark-btn-secondary {
+            background-color: transparent;
+            color: #f5f5f3;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 14px 26px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .dark-btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Sticky Scroll-Stacking Services Section inside Dark Footer */
+        .my-work-block {
+            margin-top: 12px;
+        }
+
+        .my-work-kicker {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #737373;
+            margin-bottom: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .scroll-hint {
+            text-align: center;
+            color: #999999;
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+            opacity: 0.7;
+        }
+
+        .services-container {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+            padding-top: 1.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .service-card {
+            background-color: #141414;
+            border: 1px solid #222222;
+            border-radius: 0.85rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            position: sticky;
+            top: 18vh;
+            opacity: 1;
+            overflow: hidden;
+            transform-origin: center top;
+            will-change: transform, filter, opacity;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background-color: #4ade80;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .service-card:hover {
+            border-color: rgba(74, 222, 128, 0.45);
+            box-shadow: 0 12px 30px -10px rgba(74, 222, 128, 0.12);
+        }
+
+        .service-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .service-number {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.875rem;
+            color: #4ade80;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), letter-spacing: 0.3s ease;
+        }
+
+        .service-card:hover .service-number {
+            transform: translateX(4px);
+            letter-spacing: 0.1em;
+        }
+
+        .service-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .service-description {
+            font-size: 0.875rem;
+            color: #999999;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .footer-nav-grid {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 24px 28px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 24px;
+        }
+
+        .footer-col h4 {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #737373;
+            margin-bottom: 14px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col a {
+            color: #f5f5f3;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: #a3a3a3;
+        }
+
+        .footer-col p {
+            font-size: 0.88rem;
+            color: #a3a3a3;
+            margin-bottom: 6px;
+        }
+
+        .site-footer {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 24px 36px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.76rem;
+            color: #737373;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .site-footer a {
+            color: #f5f5f3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Interactive Bento-Style Tools & Workflow Modal */
+        .tools-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 26, 26, 0.45);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 120;
+        }
+
+        .tools-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .tools-modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background-color: #ECEAE4;
+            color: #1a1a1a;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+            transform: translateY(14px) scale(0.98);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tools-modal-overlay.active .tools-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .tools-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            margin-bottom: 18px;
+        }
+
+        .tools-modal-kicker {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.74rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #705850;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .tools-modal-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #1a1a1a;
+        }
+
+        .tools-modal-close {
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #1a1a1a;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .tools-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tools-filter-pill {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.74rem;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            background: rgba(255, 255, 255, 0.6);
+            color: #1a1a1a;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tools-filter-pill.active {
+            background: #1a1a1a;
+            color: #ECEAE4;
+            border-color: #1a1a1a;
+        }
+
+        .tools-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 12px;
+        }
+
+        .tool-bento-card {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tool-bento-card:hover {
+            transform: translateY(-2px);
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .tool-bento-card.hidden {
+            display: none;
+        }
+
+        .tool-role-tag {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #705850;
+            font-weight: 600;
+        }
+
+        .tool-bento-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .tool-bento-card p {
+            font-size: 0.82rem;
+            color: #555;
+            line-height: 1.45;
+        }
+
+        /* Dark Minimalist Contact & Enquiry Modal */
+        .contact-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 130;
+        }
+
+        .contact-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .contact-modal {
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background-color: #161616;
+            color: #f5f5f3;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+            transform: translateY(16px) scale(0.98);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .contact-modal-overlay.active .contact-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .contact-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .contact-modal-kicker {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #34c759;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .contact-modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #f5f5f3;
+        }
+
+        .contact-modal-close {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #f5f5f3;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.2s ease;
+        }
+
+        .contact-modal-close:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .contact-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .contact-quick-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-decoration: none;
+            color: #f5f5f3;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .contact-quick-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(52, 199, 89, 0.4);
+        }
+
+        .contact-quick-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .contact-quick-info i {
+            color: #34c759;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-quick-label {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #8e8e93;
+        }
+
+        .contact-quick-val {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: #f5f5f3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .contact-socials {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .contact-social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #d1d1d6;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .contact-social-pill:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .enquiry-divider {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #8e8e93;
+            margin-bottom: 14px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .enquiry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .enquiry-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 520px) {
+            .enquiry-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .enquiry-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #f5f5f3;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .enquiry-input::placeholder {
+            color: #737373;
+        }
+
+        .enquiry-input:focus {
+            border-color: #34c759;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        select.enquiry-input option {
+            background: #161616;
+            color: #f5f5f3;
+        }
+
+        textarea.enquiry-input {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .enquiry-submit {
+            background-color: #f5f5f3;
+            color: #121212;
+            border: none;
+            border-radius: 999px;
+            padding: 13px 22px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .enquiry-submit:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        .enquiry-success {
+            display: none;
+            background: rgba(52, 199, 89, 0.12);
+            border: 1px solid rgba(52, 199, 89, 0.35);
+            color: #4ade80;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            line-height: 1.45;
+        }
+
+        .enquiry-success.visible {
+            display: block;
+        }
+
+        /* Opening Intro Screen (#introScreen) */
+        #introScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            background-color: #2D3B32;
+            color: #F3F0DE;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            contain: layout style paint;
+        }
+
+        #portfolioWrapper {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            overflow: hidden;
+            clip-path: ellipse(0% 0% at 50% 50%);
+            pointer-events: none;
+            will-change: clip-path;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+            background-color: #ECEAE4;
+        }
+
+        body.dark-mode #portfolioWrapper {
+            background-color: #0e0e0d;
+        }
+
+        #portfolioWrapper.portal-open {
+            clip-path: ellipse(150% 150% at 50% 50%);
+            pointer-events: auto;
+        }
+
+        #portfolioWrapper.portal-settled {
+            position: relative;
+            inset: auto;
+            overflow: visible;
+            clip-path: none;
+            z-index: auto;
+            transform: none;
+            will-change: auto;
+        }
+
+        #introScreen .intro-kicker {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #8B8878;
+            margin-bottom: 0.75rem;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #introScreen.is-playing .intro-kicker {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #introScreen .intro-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.4rem, 10vw, 7.5rem);
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            color: #F3F0DE;
+            display: inline-flex;
+            align-items: baseline;
+            perspective: 800px;
+            margin-bottom: 2.2rem;
+        }
+
+        #introScreen .intro-title .char {
+            font-family: 'Cormorant Garamond', serif;
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(40px) rotateX(-65deg);
+            transform-origin: bottom center;
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #introScreen.is-playing .intro-title .char {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+
+        #introScreen .cursor-bar {
+            display: inline-block;
+            width: 3px;
+            height: 0.75em;
+            background-color: #8B8878;
+            margin-left: 0.15em;
+            vertical-align: middle;
+            opacity: 0;
+            animation: blink 1s infinite;
+        }
+
+        #introScreen.is-playing .cursor-bar {
+            opacity: 1;
+            transition: opacity 0.4s ease 0.55s;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        #introScreen .enter-btn {
+            background: transparent;
+            color: #F3F0DE;
+            border: 1px solid rgba(243, 240, 222, 0.35);
+            padding: 0.85rem 2.2rem;
+            border-radius: 999px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease 0.45s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        #introScreen.is-playing .enter-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #introScreen .enter-btn:hover {
+            background-color: #F3F0DE;
+            color: #2D3B32;
+            border-color: #F3F0DE;
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- Opening Intro Screen -->
+    <section id="introScreen" aria-label="Portfolio Intro">
+        <p class="intro-kicker">I'M SUBO AND I'M A</p>
+        <h1 class="intro-title" id="introTitle" aria-label="designer."></h1>
+        <button type="button" class="enter-btn" id="enterBtn">Design Work</button>
+    </section>
+
+    <!-- Main Portfolio Wrapper for Center Arched Portal Reveal -->
+    <div id="portfolioWrapper">
+
+    <!-- Warm Radial Glow Overlay -->
+    <div class="bulb-cone-glow"></div>
+
+    <!-- Full-Screen Dynamic SVG Wire -->
+    <svg id="bulbCordSvg" class="bulb-cord-svg">
+        <path id="bulbCordPath" d="M 0 -20 Q 0 0 0 0" />
+    </svg>
+
+    <!-- Hanging Light Bulb (Click to Toggle Light/Dark Mode) -->
+    <div id="bulbDrop" class="bulb-drop-container" title="Click to toggle Dark Mode">
+        <div id="bulbSwing" class="bulb-swing-container">
+            <div id="bulbPull" class="bulb-pull-container">
+                <div class="bulb-cord-spacer"></div>
+                <div class="bulb-socket"></div>
+                <div class="bulb-glass">
+                    <div class="bulb-filament"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <button class="menu-btn" id="openMenuBtn" aria-label="Open Navigation Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <a href="#top" class="brand-mark">SUBO PRAMANIK <span>®</span></a>
+        </div>
+        <div class="header-right">
+            <div class="local-time" id="clock">--:--</div>
+        </div>
+    </header>
+
+    <!-- Slide-Out Hamburger Navigation Drawer -->
+    <div class="nav-overlay" id="navOverlay"></div>
+    <nav class="nav-drawer" id="navDrawer" aria-label="Main Navigation">
+        <div>
+            <div class="nav-drawer-header">
+                <span class="nav-drawer-title">Menu</span>
+                <button class="nav-close-btn" id="closeMenuBtn" aria-label="Close Navigation Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="nav-links">
+                <a href="#top" class="nav-link-item" data-nav="home">Home</a>
+                <a href="#doorsSection" class="nav-link-item" data-nav="graphic">Graphic Design</a>
+                <a href="#doorsSection" class="nav-link-item" data-nav="creative">Creative &amp; Design</a>
+                <a href="#experienceSection" class="nav-link-item" data-nav="about">About Me</a>
+                <a href="#toolsModal" class="nav-link-item" data-nav="tools">Tools &amp; Workflow</a>
+                <a href="#contactSection" class="nav-link-item" data-nav="contact">Contact</a>
+            </div>
+        </div>
+        <div class="nav-drawer-footer">
+            Subo Pramanik · Dhanbad, JH<br>
+            pramaniksubo@gmail.com
+        </div>
+    </nav>
+
+    <main class="hero-container">
+        <div class="status">
+            <span class="dot"></span> Dhanbad, Jharkhand
+        </div>
+
+        <h1 class="greeting">
+            Hi, I'm Subo.
+            <span class="sub-greeting">I am a</span>
+        </h1>
+
+        <!-- Tilted Spiral-Bound Flip Card -->
+        <div class="w-full flex justify-start select-none">
+            <div class="calendar-container relative w-full max-w-[370px] cursor-pointer" onclick="foldPage(true)" title="Click to flip">
+
+                <!-- 9 Realistic 3D Metallic Spiral Wire Rings & Punched Holes along the top edge -->
+                <div id="spiralRings" class="absolute -top-[14px] left-0 right-0 flex justify-between pl-2.5 pr-4 sm:pl-3 sm:pr-5 z-50 pointer-events-none"></div>
+
+                <!-- Soft, Blurry Diffused Shadow Layer offset slightly to the bottom-right -->
+                <div class="absolute inset-0 translate-x-[10px] translate-y-[16px] rounded-l-[7px] rounded-r-[14px] backplate-shadow z-0 pointer-events-none"></div>
+
+                <!-- 3 Layered White Paper Edges stacked at the bottom -->
+                <div class="absolute inset-0 translate-y-[9px] bg-[#F2F2F0] border border-[#D8D6D0] rounded-l-[7px] rounded-r-[14px] z-[1]"></div>
+                <div class="absolute inset-0 translate-y-[6px] bg-[#F7F7F5] border border-[#DFDDD8] rounded-l-[7px] rounded-r-[14px] z-[2]"></div>
+                <div class="absolute inset-0 translate-y-[3px] bg-[#FAFAFA] border border-[#E6E5E0] rounded-l-[7px] rounded-r-[14px] z-[3]"></div>
+
+                <!-- Static Background Page -->
+                <div class="absolute inset-0 bg-white border border-[#EAE8E3] rounded-l-[7px] rounded-r-[14px] pl-2.5 pr-4 sm:pl-3 sm:pr-5 pt-3 pb-2 h-[84px] z-10 flex flex-col justify-between">
+                    <div id="backRole" class="flex-1 flex items-end justify-start text-left pl-1.5 pb-0.5 text-[29px] sm:text-[32px] font-extrabold text-[#111111] tracking-tighter leading-none whitespace-nowrap">
+                        Social Media Strategist
+                    </div>
+                    <div id="backPageNum" class="text-right text-[10px] font-semibold text-[#A3A3A3] tracking-widest">
+                        02 / 05
+                    </div>
+                </div>
+
+                <!-- Active Folding Top Panel -->
+                <div id="foldingPanel" class="fold-panel relative bg-white border border-[#EAE8E3] rounded-l-[7px] rounded-r-[14px] pl-2.5 pr-4 sm:pl-3 sm:pr-5 pt-3 pb-2 h-[84px] z-20 flex flex-col justify-between">
+                    <div id="frontRole" class="flex-1 flex items-end justify-start text-left pl-1.5 pb-0.5 text-[29px] sm:text-[32px] font-extrabold text-[#111111] tracking-tighter leading-none whitespace-nowrap">
+                        Performance Marketer
+                    </div>
+                    <div id="frontPageNum" class="text-right text-[10px] font-semibold text-[#A3A3A3] tracking-widest">
+                        01 / 05
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="cta-buttons">
+            <a href="#contactSection" class="btn btn-dark" onclick="document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' }); return false;">
+                Hire me
+                <span class="arrow-circle"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+            <a href="#doorsSection" class="btn btn-light" id="seeWorkBtn">See my work</a>
+        </div>
+
+        <div class="image-container">
+            <img
+                src="assets/Subo-portrait.png"
+                onerror="this.src='https://placehold.co/420x500/transparent/1a1a1a.png?text=Subo+Pramanik'"
+                alt="Subo Pramanik - Digital Marketing Executive"
+                class="profile-img"
+            >
+        </div>
+
+        <div class="page-container">
+            <div class="hero-background"></div>
+            <div class="floating-frame">
+                <div class="frame-content">
+                    <span>AVAILABLE FOR WORK</span>
+                    <span class="scroll-link" id="scrollExploreBtn">SCROLL TO EXPLORE &darr;</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="knock-text-container">
+            <h1>
+                <span class="line-wrapper">
+                    <span class="animate-text line-1"><span class="magic-word">Knock,</span> knock.</span>
+                </span>
+                <span class="line-wrapper">
+                    <span class="animate-text line-2"><span>Open the door.</span></span>
+                </span>
+            </h1>
+        </div>
+
+        <!-- Synced Carousel Header -->
+        <div class="carousel-slide">
+            <h1 id="doorSlideTitle">Performance Marketing</h1>
+            <p class="subtitle" id="doorSlideSubtitle">META ADS, LEAD GEN &amp; CPL OPTIMIZATION</p>
+
+            <div class="indicators" id="doorIndicators">
+                <span class="dot active" onclick="goToDoor(0)"></span>
+                <span class="dot" onclick="goToDoor(1)"></span>
+                <span class="dot" onclick="goToDoor(2)"></span>
+                <span class="dot" onclick="goToDoor(3)"></span>
+            </div>
+        </div>
+    </main>
+
+    <!-- 4 Arched Doors Section -->
+    <section class="doors-section" id="doorsSection">
+        <div class="door-carousel-viewport">
+            <div class="wall" id="doorWall">
+                <!-- Door 1: Performance Marketing -->
+                <div class="door-slide">
+                    <div class="arched-door-frame" onclick="enterDoor(this, 'performance')">
+                        <div class="arched-door-interior"></div>
+                        <div class="arched-door door-navy">
+                            <div class="door-nameplate">Performance Marketing</div>
+                            <div class="door-panel-top"></div>
+                            <div class="door-panel-bottom"></div>
+                            <div class="handle-assembly">
+                                <div class="keyhole-plate"><div class="keyhole"></div></div>
+                                <div class="lever"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Door 2: Social Media -->
+                <div class="door-slide">
+                    <div class="arched-door-frame" onclick="enterDoor(this, 'social')">
+                        <div class="arched-door-interior"></div>
+                        <div class="arched-door door-plum">
+                            <div class="door-nameplate">Social Media</div>
+                            <div class="door-panel-top"></div>
+                            <div class="door-panel-bottom"></div>
+                            <div class="handle-assembly">
+                                <div class="keyhole-plate"><div class="keyhole"></div></div>
+                                <div class="lever"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Door 3: Creative & Design -->
+                <div class="door-slide">
+                    <div class="arched-door-frame" onclick="enterDoor(this, 'creative')">
+                        <div class="arched-door-interior"></div>
+                        <div class="arched-door door-emerald">
+                            <div class="door-nameplate">Creative &amp; Design</div>
+                            <div class="door-panel-top"></div>
+                            <div class="door-panel-bottom"></div>
+                            <div class="handle-assembly">
+                                <div class="keyhole-plate"><div class="keyhole"></div></div>
+                                <div class="lever"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Door 4: Strategy & Reporting -->
+                <div class="door-slide">
+                    <div class="arched-door-frame" onclick="enterDoor(this, 'strategy')">
+                        <div class="arched-door-interior"></div>
+                        <div class="arched-door door-terracotta">
+                            <div class="door-nameplate">Strategy &amp; Reporting</div>
+                            <div class="door-panel-top"></div>
+                            <div class="door-panel-bottom"></div>
+                            <div class="handle-assembly">
+                                <div class="keyhole-plate"><div class="keyhole"></div></div>
+                                <div class="lever"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wall-baseboard"></div>
+        </div>
+    </section>
+
+    <!-- Proof Strip -->
+    <section class="proof-strip">
+        <div class="proof-grid">
+            <div class="proof-item"><strong>3+</strong><span>Years of experience</span></div>
+            <div class="proof-item"><strong>2,879</strong><span>AVRO Recycling leads</span></div>
+            <div class="proof-item"><strong>711</strong><span>Webinar leads</span></div>
+            <div class="proof-item"><strong>10+</strong><span>Brand categories worked across</span></div>
+        </div>
+    </section>
+
+    <!-- Experience & Brand Work (Sticky Timeline Resume) -->
+    <section id="experienceSection">
+        <div class="timeline-container">
+            <div class="timeline-left">
+                <div class="sticky-content">
+                    <p class="story-tag">• My story</p>
+                    <h2 class="timeline-headline">Let's go back in time.</h2>
+                    <h1 id="sticky-year" class="timeline-year">2026</h1>
+                    <div id="date-counter-box" class="date-counter">
+                        <span id="sticky-date" class="date-range">NOV 2024 — PRESENT</span>
+                        <span id="sticky-counter" class="counter">01 / 04</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-right">
+                <div class="timeline">
+                    <div id="timeline-progress"></div>
+                    <div id="sliding-dot"></div>
+
+                    <div class="timeline-item active" data-year="2026" data-date="NOV 2024 — PRESENT" data-index="01 / 04">
+                        <div class="timeline-dot"></div>
+                        <div class="date-tag">NOV 2024 — PRESENT · FREELANCER</div>
+                        <h3 class="job-title">Meta Ad Expert &amp; Graphic Designer</h3>
+                        <h4 class="company">XYLO Marketing</h4>
+                        <ul class="job-details">
+                            <li>Meta Ads, lead generation, audience targeting, and campaign optimization.</li>
+                            <li>Creative testing, CPL monitoring, reporting, and client communication.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item" data-year="2025" data-date="JAN 2024 — PRESENT" data-index="02 / 04">
+                        <div class="timeline-dot"></div>
+                        <div class="date-tag">JAN 2024 — PRESENT · FREELANCER</div>
+                        <h3 class="job-title">Social Media Manager &amp; Graphic Designer</h3>
+                        <h4 class="company">Foreign Study</h4>
+                        <ul class="job-details">
+                            <li>Study-abroad content, social media management, and lead generation.</li>
+                            <li>Educational creatives, campaign messaging, and digital promotion.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item" data-year="2024" data-date="APR 2021 — PRESENT" data-index="03 / 04">
+                        <div class="timeline-dot"></div>
+                        <div class="date-tag">APR 2021 — PRESENT</div>
+                        <h3 class="job-title">Social Media Manager &amp; Graphic Designer</h3>
+                        <h4 class="company">IDS Pvt. Ltd.</h4>
+                        <ul class="job-details">
+                            <li>Social media management, creative design, and content planning.</li>
+                            <li>Promotional campaigns and consistent brand communication.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item" data-year="2021" data-date="10+ BRANDS ACROSS INDUSTRIES" data-index="04 / 04">
+                        <div class="timeline-dot"></div>
+                        <div class="date-tag">SELECTED BRAND &amp; INDUSTRY WORK</div>
+                        <h3 class="job-title">Cross-Industry Campaigns</h3>
+                        <h4 class="company">Automobile, Education, Recycling, Hospitality &amp; More</h4>
+                        <div class="brand-list">
+                            <span class="brand-pill">Trust Automobiles — Tata Motors</span>
+                            <span class="brand-pill">Ranker's Institute</span>
+                            <span class="brand-pill">Azucation</span>
+                            <span class="brand-pill">PB Career Mantra</span>
+                            <span class="brand-pill">Gurukul Public School</span>
+                            <span class="brand-pill">ShreeMata Astro Vastu</span>
+                            <span class="brand-pill">Grandpaa Resort</span>
+                            <span class="brand-pill">AVRO Recycling</span>
+                            <span class="brand-pill">Operation Shuddhi</span>
+                            <span class="brand-pill">Foreign Study</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section & Dark Rounded Footer -->
+    <div class="dark-footer-wrap">
+        <section class="contact-section" id="contactSection">
+            <div class="availability-badge">
+                <span class="availability-dot"></span>
+                <span class="availability-text">Available for new work</span>
+            </div>
+
+            <h2 class="dark-headline">Have a project in mind?</h2>
+            <p class="dark-subheadline">Let's connect creative ideas, smart campaigns and meaningful results.</p>
+            <p class="dark-location">Based in Dhanbad, Jharkhand.</p>
+
+            <div class="dark-cta-group">
+                <button type="button" class="dark-btn-primary" id="openContactModalBtn" style="border:none; cursor:pointer;">Hire me &rarr;</button>
+                <a href="#doorsSection" class="dark-btn-secondary">See my work</a>
+            </div>
+
+            <div class="my-work-block" id="myWorkSection">
+                <p class="my-work-kicker">My Work · What I Do</p>
+                <p class="scroll-hint">Scroll down to explore services ↓</p>
+                <div class="services-container">
+                    <!-- Card 01 -->
+                    <div class="service-card">
+                        <div class="service-number">01</div>
+                        <h3 class="service-title">Performance Marketing &amp; Meta/Google Ads</h3>
+                        <p class="service-description">Lead generation campaigns, audience targeting, retargeting, and CPL optimization.</p>
+                    </div>
+
+                    <!-- Card 02 -->
+                    <div class="service-card">
+                        <div class="service-number">02</div>
+                        <h3 class="service-title">Graphic Design &amp; Promotional Posters</h3>
+                        <p class="service-description">Scroll-stopping ad creatives, social media posts, carousels, and brand visuals.</p>
+                    </div>
+
+                    <!-- Card 03 -->
+                    <div class="service-card">
+                        <div class="service-number">03</div>
+                        <h3 class="service-title">Short-Form Video &amp; Reels Production</h3>
+                        <p class="service-description">Engaging hooks, dynamic captions, and fast-paced edits built for reach and conversions.</p>
+                    </div>
+
+                    <!-- Card 04 -->
+                    <div class="service-card">
+                        <div class="service-number">04</div>
+                        <h3 class="service-title">UI/UX &amp; Frontend Web Design</h3>
+                        <p class="service-description">Clean, responsive landing pages and minimalist digital experiences that convert.</p>
+                    </div>
+
+                    <!-- Card 05 -->
+                    <div class="service-card">
+                        <div class="service-number">05</div>
+                        <h3 class="service-title">Strategy &amp; Reporting</h3>
+                        <p class="service-description">Full-funnel campaign planning, KPI tracking, and data-backed growth insights.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-nav-grid">
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#doorsSection" onclick="goToDoor(0)">Performance Marketing</a></li>
+                    <li><a href="#doorsSection" onclick="goToDoor(1)">Social Media</a></li>
+                    <li><a href="#doorsSection" onclick="goToDoor(2)">Graphic Design</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <ul>
+                    <li><a href="#top">Home</a></li>
+                    <li><a href="#experienceSection">Experience</a></li>
+                    <li><a href="#contactSection">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Status</h4>
+                <p>Available for freelance</p>
+                <p>Dhanbad, Jharkhand</p>
+                <p id="footerClock">Local time --:--</p>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <span>© 2026 Subo Pramanik · Digital Marketing Portfolio</span>
+            <a href="#top">Back to top ↑</a>
+        </footer>
+        <div style="width: 100%; max-width: 900px; margin: 0 auto; padding: 14px 24px 28px 24px; border-top: 1px solid rgba(255, 255, 255, 0.06); text-align: center; font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Monaco, Consolas, monospace; font-size: 0.72rem; color: #737373; letter-spacing: 0.08em;">
+            Designed and built by Sanu.
+        </div>
+    </div>
+
+    <!-- Interactive Bento-Style Tools & Workflow Modal -->
+    <div class="tools-modal-overlay" id="toolsModal" role="dialog" aria-modal="true" aria-labelledby="toolsModalTitle">
+        <div class="tools-modal">
+            <div class="tools-modal-header">
+                <div>
+                    <p class="tools-modal-kicker">Workflow Stack</p>
+                    <h3 class="tools-modal-title" id="toolsModalTitle">Tools &amp; Workflow</h3>
+                </div>
+                <button class="tools-modal-close" id="closeToolsModalBtn" aria-label="Close Tools Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="tools-filter-row" id="toolsFilterRow">
+                <button class="tools-filter-pill active" data-tool-filter="all">All</button>
+                <button class="tools-filter-pill" data-tool-filter="design">Design &amp; Creative</button>
+                <button class="tools-filter-pill" data-tool-filter="marketing">Marketing &amp; Ads</button>
+                <button class="tools-filter-pill" data-tool-filter="analytics">Analytics &amp; Web</button>
+            </div>
+
+            <div class="tools-bento-grid" id="toolsBentoGrid">
+                <div class="tool-bento-card" data-tool-cat="marketing">
+                    <span class="tool-role-tag">Paid Acquisition</span>
+                    <h4>Meta Ads Manager</h4>
+                    <p>Lead generation, retargeting, CPL optimization, and audience testing.</p>
+                </div>
+                <div class="tool-bento-card" data-tool-cat="design">
+                    <span class="tool-role-tag">Visual Design</span>
+                    <h4>Canva</h4>
+                    <p>High-converting ad creatives, carousels, and social media templates.</p>
+                </div>
+                <div class="tool-bento-card" data-tool-cat="design">
+                    <span class="tool-role-tag">Brand &amp; Vector</span>
+                    <h4>Adobe Illustrator</h4>
+                    <p>Logos, brand identity assets, and crisp print/digital layouts.</p>
+                </div>
+                <div class="tool-bento-card" data-tool-cat="design">
+                    <span class="tool-role-tag">Video &amp; Reels</span>
+                    <h4>CapCut &amp; KineMaster</h4>
+                    <p>Short-form reels, hooks, captions, and campaign video edits.</p>
+                </div>
+                <div class="tool-bento-card" data-tool-cat="marketing">
+                    <span class="tool-role-tag">Search &amp; Social</span>
+                    <h4>Google Ads &amp; SMO</h4>
+                    <p>Search intent campaigns, Instagram/Facebook growth, and local SEO.</p>
+                </div>
+                <div class="tool-bento-card" data-tool-cat="analytics">
+                    <span class="tool-role-tag">Tracking &amp; Data</span>
+                    <h4>GA4 &amp; GTM</h4>
+                    <p>Conversion tracking, event tagging, and funnel performance reporting.</p>
+                </div>
+                <div class="tool-bento-card" data-tool-cat="design">
+                    <span class="tool-role-tag">UI &amp; Wireframes</span>
+                    <h4>Figma</h4>
+                    <p>Landing page layouts, ad system grids, and creative prototypes.</p>
+                </div>
+                <div class="tool-bento-card" data-tool-cat="analytics">
+                    <span class="tool-role-tag">Workflow &amp; Ops</span>
+                    <h4>Notion &amp; Automation</h4>
+                    <p>Content calendars, campaign SOPs, and automated lead routing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dark Minimalist Contact & Enquiry Modal -->
+    <div class="contact-modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+        <div class="contact-modal">
+            <div class="contact-modal-header">
+                <div>
+                    <p class="contact-modal-kicker">Let's Connect</p>
+                    <h3 class="contact-modal-title" id="contactModalTitle">Start a Project</h3>
+                </div>
+                <button class="contact-modal-close" id="closeContactModalBtn" aria-label="Close Contact Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="contact-quick-grid">
+                <a href="https://wa.me/918235384875" target="_blank" rel="noopener noreferrer" class="contact-quick-item">
+                    <div class="contact-quick-info">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <div>
+                            <span class="contact-quick-label">WhatsApp</span>
+                            <span class="contact-quick-val">Chat directly</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="mailto:Pramaniksubo@gmail.com" class="contact-quick-item">
+                    <div class="contact-quick-info">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <span class="contact-quick-label">Email</span>
+                            <span class="contact-quick-val">Pramaniksubo@gmail.com</span>
+                        </div>
+                    </div>
+                </a>
+                <a href="tel:+918235384875" class="contact-quick-item">
+                    <div class="contact-quick-info">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <span class="contact-quick-label">Phone</span>
+                            <span class="contact-quick-val">8235384875</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <p class="enquiry-divider">Or send a project enquiry</p>
+
+            <form class="enquiry-form" id="enquiryForm">
+                <div class="enquiry-row">
+                    <input type="text" class="enquiry-input" id="enquiryName" placeholder="Your Name" required>
+                    <input type="email" class="enquiry-input" id="enquiryEmail" placeholder="Your Email" required>
+                </div>
+                <select class="enquiry-input" id="enquiryService" required>
+                    <option value="" disabled selected>Select Service / Project Type</option>
+                    <option value="Performance Marketing & Meta Ads">Performance Marketing &amp; Meta Ads</option>
+                    <option value="Social Media & Content">Social Media &amp; Content</option>
+                    <option value="Graphic Design & Posters">Graphic Design &amp; Posters</option>
+                    <option value="Short-Form Video & Reels">Short-Form Video &amp; Reels</option>
+                    <option value="UI/UX & Web Design">UI/UX &amp; Web Design</option>
+                    <option value="Strategy & Reporting">Strategy &amp; Reporting</option>
+                </select>
+                <textarea class="enquiry-input" id="enquiryMessage" placeholder="Tell me about your project, goals, or timeline..." required></textarea>
+                <button type="submit" class="enquiry-submit">Send Enquiry &rarr;</button>
+                <div class="enquiry-success" id="enquirySuccess">
+                    Thanks! Your enquiry has been received. I'll get back to you within 24 hours.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dedicated Full-Screen Skill Room -->
+    <div class="room-view" id="roomView">
+        <button class="back-btn" onclick="exitRoom()">← Back to Doors</button>
+        <div class="room-inner">
+            <div class="room-header">
+                <span class="room-badge" id="roomBadge">Room 01</span>
+                <h2 id="roomTitle">Performance Marketing</h2>
+                <div class="room-stack" id="roomStack"></div>
+            </div>
+            <div class="room-metrics" id="roomMetrics"></div>
+            <div class="projects-grid" id="roomProjects"></div>
+            <div id="roomExtra" style="margin-top: 24px;"></div>
+        </div>
+    </div>
+
+    <!-- Click-to-Zoom Lightbox Modal -->
+    <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Image Preview">
+        <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close Image Preview">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img" id="lightboxImg">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
+    </div>
+
+    <script>
+        // 1. Dynamic Live Clock (IST / Dhanbad, Jharkhand)
+        function updateClock() {
+            const clockElement = document.getElementById('clock');
+            const footerClock = document.getElementById('footerClock');
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'pm' : 'am';
+            hours = hours % 12 || 12;
+            const timeStr = `${hours}:${minutes}${ampm} IST`;
+            if (clockElement) clockElement.textContent = timeStr;
+            if (footerClock) footerClock.textContent = `Local time ${timeStr}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. 3D Spiral-Bound Flip Card Logic
+        const roles = [
+            "Performance Marketer",
+            "Social Media Strategist",
+            "Meta & Google Ads",
+            "Creative & Brand Designer",
+            "Growth & Analytics"
+        ];
+
+        let currentIndex = 0;
+        let isAnimating = false;
+        let autoFlipTimer = null;
+
+        function startAutoFlip() {
+            clearInterval(autoFlipTimer);
+            autoFlipTimer = setInterval(() => foldPage(false), 5000);
+        }
+
+        function foldPage(isManual = true) {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            if (isManual) {
+                startAutoFlip();
+            }
+
+            const foldingPanel = document.getElementById('foldingPanel');
+            const frontRole = document.getElementById('frontRole');
+            const frontPageNum = document.getElementById('frontPageNum');
+            const backRole = document.getElementById('backRole');
+            const backPageNum = document.getElementById('backPageNum');
+
+            const nextIndex = (currentIndex + 1) % roles.length;
+            backRole.innerText = roles[nextIndex];
+            backPageNum.innerText = `0${nextIndex + 1} / 0${roles.length}`;
+
+            foldingPanel.classList.add('falling');
+
+            setTimeout(() => {
+                currentIndex = nextIndex;
+                frontRole.innerText = roles[currentIndex];
+                frontPageNum.innerText = `0${currentIndex + 1} / 0${roles.length}`;
+
+                foldingPanel.style.transition = 'none';
+                foldingPanel.classList.remove('falling');
+                void foldingPanel.offsetWidth;
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        foldingPanel.style.transition = '';
+                        isAnimating = false;
+                    });
+                });
+            }, 900);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const ringsContainer = document.getElementById('spiralRings');
+            if (ringsContainer) {
+                const ringSvg = `
+                    <div class="spiral-unit">
+                        <svg class="spiral-wire" viewBox="0 0 18 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#6e6e6e"/>
+                                    <stop offset="28%" stop-color="#b8b8b8"/>
+                                    <stop offset="50%" stop-color="#ffffff"/>
+                                    <stop offset="75%" stop-color="#a3a3a3"/>
+                                    <stop offset="100%" stop-color="#525252"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M5 19 C4 10, 5 3, 9 3" stroke="#5a5a5a" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M9 3 C13.5 3, 14.5 11, 9.5 19.5" stroke="url(#wireGrad)" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M9 3.2 C12.5 3.4, 13.5 9.5, 10.5 16.5" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" stroke-linecap="round"/>
+                        </svg>
+                        <div class="ring-hole"></div>
+                    </div>
+                `;
+                ringsContainer.innerHTML = ringSvg.repeat(9);
+            }
+            startAutoFlip();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                clearInterval(autoFlipTimer);
+            } else {
+                startAutoFlip();
+            }
+        });
+
+        // 3. Smooth Scroll Triggers
+        document.getElementById('seeWorkBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('doorsSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('scrollExploreBtn').addEventListener('click', () => {
+            document.getElementById('doorsSection').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 4. Single-Door Carousel Logic
+        const doorSlidesMeta = [
+            { title: "Performance Marketing", subtitle: "META ADS, LEAD GEN & CPL OPTIMIZATION" },
+            { title: "Social Media", subtitle: "CONTENT STRATEGY, REELS & LOCAL SEO" },
+            { title: "Creative & Design", subtitle: "AD CREATIVES, CAROUSELS & BRANDING" },
+            { title: "Strategy & Reporting", subtitle: "CAMPAIGN CYCLE, KPI ANALYSIS & FRAMEWORKS" }
+        ];
+
+        const doorWall = document.getElementById('doorWall');
+        const doorSlideTitle = document.getElementById('doorSlideTitle');
+        const doorSlideSubtitle = document.getElementById('doorSlideSubtitle');
+        const doorDots = document.querySelectorAll('#doorIndicators .dot');
+        const totalDoors = doorSlidesMeta.length;
+        let activeDoorIndex = 0;
+
+        function updateDoorIndicator(index) {
+            activeDoorIndex = index;
+            const meta = doorSlidesMeta[index];
+            if (meta) {
+                doorSlideTitle.style.opacity = '0';
+                doorSlideSubtitle.style.opacity = '0';
+                setTimeout(() => {
+                    doorSlideTitle.textContent = meta.title;
+                    doorSlideSubtitle.textContent = meta.subtitle;
+                    doorSlideTitle.style.opacity = '1';
+                    doorSlideSubtitle.style.opacity = '1';
+                }, 120);
+            }
+            doorDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        }
+
+        function goToDoor(index) {
+            const clamped = Math.max(0, Math.min(totalDoors - 1, index));
+            doorWall.scrollTo({ left: clamped * doorWall.clientWidth, behavior: 'smooth' });
+            updateDoorIndicator(clamped);
+        }
+
+        doorWall.addEventListener('scroll', () => {
+            const index = Math.round(doorWall.scrollLeft / doorWall.clientWidth);
+            if (index !== activeDoorIndex && index >= 0 && index < totalDoors) {
+                updateDoorIndicator(index);
+            }
+        });
+
+        // 5. 3D Arched Door Walk-In & Skill Room Logic
+        const roomData = {
+            performance: {
+                badge: "Room 01 • Meta Ads & Lead Generation",
+                title: "Performance Marketing",
+                stack: ["Meta Ads", "Lead Generation", "Retargeting", "CPL Monitoring", "Budget Allocation"],
+                metrics: [
+                    { value: "2,879", label: "AVRO Recycling Leads" },
+                    { value: "₹2.05", label: "AVRO Cost Per Lead" },
+                    { value: "711", label: "Webinar Leads @ ₹1.48" }
+                ],
+                projects: [],
+                extraHtml: `
+                    <p class="section-kicker" style="margin-bottom: 14px;">Selected Work / Case Studies</p>
+                    <article class="case-feature">
+                        <div class="case-main">
+                            <p class="card-index">CASE STUDY 01 / RECYCLING</p>
+                            <h3>AVRO<br>Recycling.</h3>
+                            <p>Lead generation campaigns focused on plastic collectors, kabadiwalas, scrap dealers, collection centres, waste aggregators and recyclers.</p>
+                            <ul>
+                                <li>Meta lead generation campaign planning</li>
+                                <li>Audience targeting and creative coordination</li>
+                                <li>CPL monitoring and performance optimization</li>
+                                <li>Campaign reporting and next-action recommendations</li>
+                            </ul>
+                        </div>
+                        <div class="case-stats">
+                            <div class="stat-box"><strong>2,879</strong><span>LEADS</span></div>
+                            <div class="stat-box"><strong>₹2.05</strong><span>COST PER LEAD</span></div>
+                            <div class="stat-box"><strong>711</strong><span>WEBINAR LEADS</span></div>
+                            <div class="stat-box"><strong>₹1.48</strong><span>WEBINAR CPL</span></div>
+                            <div class="case-foot">WEBINAR CAMPAIGN · ₹2,520.89 SPENT · 90,194 IMPRESSIONS</div>
+                        </div>
+                    </article>
+
+                    <div class="case-grid">
+                        <article class="case-card">
+                            <p class="card-index">CASE STUDY 02 / EDUCATION</p>
+                            <h3>AZUCATION <span>— SSC CGL</span></h3>
+                            <div class="mini-stats">
+                                <div><strong>69</strong><small>LEADS</small></div>
+                                <div><strong>₹50.21</strong><small>CPL</small></div>
+                            </div>
+                            <p>Reach: 141,324 · Spend: ₹3,464.31</p>
+                            <p class="exp-desc">Campaign setup, audience targeting, creative strategy, lead monitoring, CPL analysis and reporting.</p>
+                        </article>
+
+                        <article class="case-card">
+                            <p class="card-index">CASE STUDY 03 / EDUCATION</p>
+                            <h3>XYLO MARKETING <span>— SSC CGL</span></h3>
+                            <div class="mini-stats">
+                                <div><strong>85</strong><small>LEADS</small></div>
+                                <div><strong>₹20.34</strong><small>CPL</small></div>
+                            </div>
+                            <p>Reach: 27,670 · Views: 48,633 · Spend: ₹1,729.03</p>
+                            <p class="exp-desc">Meta campaign execution, creative testing, CPL monitoring and optimization.</p>
+                        </article>
+                    </div>
+
+                    <div class="work-wide">
+                        <p class="card-index">MORE CAMPAIGN EXPERIENCE</p>
+                        <h3>PB Career Mantra · Operation Shuddhi · Foreign Study</h3>
+                        <p>Career counselling and education campaigns, B2B plastic collection and recycling funnels, and study-abroad content and lead-generation support.</p>
+                    </div>
+                `
+            },
+            social: {
+                badge: "Room 02 • Strategy, Reels & Local SEO",
+                title: "Social Media Management",
+                stack: ["Content Planning", "Instagram & Facebook", "Reels & Captions", "SMO", "Local SEO"],
+                metrics: [
+                    { value: "10+", label: "Brands & Industries" },
+                    { value: "3+ Yrs", label: "Social & Brand Growth" },
+                    { value: "Full", label: "Reels, SMO & Local SEO" }
+                ],
+                projects: [],
+                extraHtml: `
+                    <p class="room-scroll-hint">Scroll down to explore brands ↓</p>
+                    <div class="room-stack-container" id="roomStackContainer">
+                        <div class="room-stack-card">
+                            <div class="room-stack-num">01 · AUTOMOBILE • TATA MOTORS</div>
+                            <h3 class="room-stack-title">Trust Automobiles</h3>
+                            <p class="room-stack-desc">Dealership social media management, vehicle launch campaigns, festive offers, and local showroom engagement creatives.</p>
+                        </div>
+                        <div class="room-stack-card">
+                            <div class="room-stack-num">02 · STUDY ABROAD</div>
+                            <h3 class="room-stack-title">Foreign Study</h3>
+                            <p class="room-stack-desc">IELTS-focused content, scholarship updates, visa success stories, and free counselling lead-generation campaigns.</p>
+                        </div>
+                        <div class="room-stack-card">
+                            <div class="room-stack-num">03 · ASTROLOGY &amp; VASTU</div>
+                            <h3 class="room-stack-title">ShreeMata Astro Vastu</h3>
+                            <p class="room-stack-desc">Daily astrological insights, Vastu tips, reels, and consultation-focused social media positioning.</p>
+                        </div>
+                        <div class="room-stack-card">
+                            <div class="room-stack-num">04 · HOSPITALITY</div>
+                            <h3 class="room-stack-title">Grandpaa Resort</h3>
+                            <p class="room-stack-desc">Destination storytelling, weekend getaway reels, event promotions, and seasonal booking creatives.</p>
+                        </div>
+                        <div class="room-stack-card">
+                            <div class="room-stack-num">05 · EDUCATION</div>
+                            <h3 class="room-stack-title">Ranker's Institute</h3>
+                            <p class="room-stack-desc">Admission campaigns, student result highlights, batch announcements, and exam-prep social content.</p>
+                        </div>
+                    </div>
+                `
+            },
+            creative: {
+                badge: "Room 03 • Ad Creatives & Branding",
+                title: "Creative & Graphic Design",
+                stack: ["Social Media Posts", "Meta Ad Creatives", "Carousels", "Reel Covers", "Branding"],
+                metrics: [
+                    { value: "100%", label: "Campaign-Aligned Visuals" },
+                    { value: "Multi", label: "Static, Carousel & Reels" },
+                    { value: "Fast", label: "Scroll-Stopping Hooks" }
+                ],
+                projects: [],
+                extraHtml: `
+                    <p class="section-kicker" style="margin-bottom: 10px;">Creative Portfolio</p>
+                    <h3 style="font-size: 1.65rem; font-weight: 600; margin-bottom: 18px; letter-spacing: -0.02em;">Real work. Real <span style="color: #705850;">creative execution.</span></h3>
+
+                    <div class="coverflow-wrapper">
+                        <div class="coverflow-stage" id="coverflowStage">
+                            <div class="coverflow-track" id="coverflowTrack">
+                                <div class="coverflow-slide active" data-index="0" style="width: 280px; height: 370px; opacity: 1; visibility: visible;">
+                                    <div class="coverflow-thumb" style="width: 100%; height: 290px;">
+                                        <img src="https://i.ibb.co/XrsWgxgD/mumbai-book-festival.webp" referrerpolicy="no-referrer" loading="eager" alt="Mumbai Book Festival" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                                    </div>
+                                    <div class="coverflow-caption">
+                                        <h4>Mumbai Book Festival</h4>
+                                        <p>Event &amp; Book Promotion · Social Media Post</p>
+                                    </div>
+                                </div>
+
+                                <div class="coverflow-slide" data-index="1" style="width: 280px; height: 370px; opacity: 1; visibility: visible;">
+                                    <div class="coverflow-thumb" style="width: 100%; height: 290px;">
+                                        <img src="https://i.ibb.co/j9kkB9QY/malta-visa-success.webp" referrerpolicy="no-referrer" loading="eager" alt="Malta Visa Success" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                                    </div>
+                                    <div class="coverflow-caption">
+                                        <h4>Malta Visa Success</h4>
+                                        <p>Study Abroad · Student Visa Success</p>
+                                    </div>
+                                </div>
+
+                                <div class="coverflow-slide" data-index="2" style="width: 280px; height: 370px; opacity: 1; visibility: visible;">
+                                    <div class="coverflow-thumb" style="width: 100%; height: 290px;">
+                                        <img src="https://i.ibb.co/JWqR4ScS/study-in-dubai.webp" referrerpolicy="no-referrer" loading="eager" alt="Study in Dubai" style="width: 100%; height: 100%; object-fit: contain; display: block;">
+                                    </div>
+                                    <div class="coverflow-caption">
+                                        <h4>Study in Dubai</h4>
+                                        <p>International Education · Jan 2027 Intake</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="coverflow-controls">
+                            <button type="button" class="coverflow-arrow" id="coverflowPrevBtn" aria-label="Previous Poster">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <div class="coverflow-dots" id="coverflowDots">
+                                <span class="coverflow-dot active" data-dot="0"></span>
+                                <span class="coverflow-dot" data-dot="1"></span>
+                                <span class="coverflow-dot" data-dot="2"></span>
+                            </div>
+                            <button type="button" class="coverflow-arrow" id="coverflowNextBtn" aria-label="Next Poster">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `
+            },
+            strategy: {
+                badge: "Room 04 • Strategy & Reporting",
+                title: "Strategy & Reporting",
+                stack: ["Audience Research", "Funnels", "KPI Analysis", "CPL Monitoring", "Client Reporting"],
+                metrics: [
+                    { value: "6-Step", label: "Optimization Framework" },
+                    { value: "8 KPIs", label: "Tracked Per Campaign" },
+                    { value: "End-to-End", label: "Research to Next Action" }
+                ],
+                projects: [],
+                extraHtml: `
+                    <p class="section-kicker" style="margin-bottom: 10px;">My Approach</p>
+                    <h3 style="font-size: 1.65rem; font-weight: 600; margin-bottom: 18px; letter-spacing: -0.02em;">From first insight <span style="color: #705850;">to next action.</span></h3>
+
+                    <div class="process-grid">
+                        <div class="process-step"><b>01</b><span>Business objective</span></div>
+                        <div class="process-step"><b>02</b><span>Audience research</span></div>
+                        <div class="process-step"><b>03</b><span>Creative strategy</span></div>
+                        <div class="process-step"><b>04</b><span>Campaign setup</span></div>
+                        <div class="process-step"><b>05</b><span>Lead / conversion</span></div>
+                        <div class="process-step"><b>06</b><span>Optimization &amp; reporting</span></div>
+                    </div>
+
+                    <div class="framework-box">
+                        <div>
+                            <p class="card-index" style="color:#e7cf8e;">META ADS OPTIMIZATION FRAMEWORK</p>
+                            <h3>Measure. Learn.<br><span>Improve.</span></h3>
+                        </div>
+                        <div class="framework-items">
+                            <p><b>01</b> Audience analysis</p>
+                            <p><b>02</b> Creative analysis</p>
+                            <p><b>03</b> CPL monitoring</p>
+                            <p><b>04</b> Budget optimization</p>
+                            <p><b>05</b> Retargeting</p>
+                            <p><b>06</b> Creative refresh</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        const roomView = document.getElementById('roomView');
+        let activeDoorFrame = null;
+        let isDoorAnimating = false;
+
+        function enterDoor(frameEl, key) {
+            if (isDoorAnimating) return;
+            isDoorAnimating = true;
+            activeDoorFrame = frameEl;
+
+            const data = roomData[key];
+            if (!data) {
+                isDoorAnimating = false;
+                return;
+            }
+
+            const roomBadge = document.getElementById('roomBadge');
+            const roomTitle = document.getElementById('roomTitle');
+            const roomStack = document.getElementById('roomStack');
+            const roomMetrics = document.getElementById('roomMetrics');
+            const roomProjects = document.getElementById('roomProjects');
+            const roomExtra = document.getElementById('roomExtra');
+
+            if (roomBadge) roomBadge.textContent = data.badge;
+            if (roomTitle) roomTitle.textContent = data.title;
+            if (roomStack) roomStack.innerHTML = data.stack.map((item) => `<span class="stack-tag">${item}</span>`).join('');
+            if (roomMetrics) {
+                roomMetrics.innerHTML = data.metrics.map((m) => `
+                    <div class="metric-card">
+                        <div class="metric-value">${m.value}</div>
+                        <div class="metric-label">${m.label}</div>
+                    </div>
+                `).join('');
+            }
+            if (roomProjects) {
+                roomProjects.innerHTML = data.projects.map((p) => `
+                    <div class="project-card">
+                        <span class="project-tag">${p.tag}</span>
+                        <h3>${p.title}</h3>
+                        <p>${p.desc}</p>
+                    </div>
+                `).join('');
+            }
+            if (roomExtra) roomExtra.innerHTML = data.extraHtml || '';
+
+            // 1. Press handle down
+            requestAnimationFrame(() => {
+                frameEl.classList.add('is-pressing');
+            });
+
+            // 2. Swing door inward to 75deg
+            setTimeout(() => {
+                requestAnimationFrame(() => {
+                    frameEl.classList.add('is-open');
+                });
+            }, 180);
+
+            // 3. Start zoom-in while door finishes its 75deg swing (zero pause)
+            setTimeout(() => {
+                requestAnimationFrame(() => {
+                    frameEl.classList.add('entering');
+                });
+            }, 620);
+
+            // 4. Overlap #roomView fade-in cleanly during the zoom-in
+            setTimeout(() => {
+                requestAnimationFrame(() => {
+                    if (roomView) {
+                        roomView.scrollTop = 0;
+                        roomView.classList.add('active');
+                    }
+                    document.body.style.overflow = 'hidden';
+                    if (key === 'creative') {
+                        initCoverflowSlider();
+                    }
+                    isDoorAnimating = false;
+                });
+            }, 1020);
+        }
+
+        function exitRoom() {
+            requestAnimationFrame(() => {
+                if (roomView) {
+                    roomView.classList.remove('active');
+                }
+                document.body.style.overflow = '';
+            });
+            if (activeDoorFrame) {
+                const closingFrame = activeDoorFrame;
+                setTimeout(() => {
+                    requestAnimationFrame(() => {
+                        closingFrame.classList.remove('entering');
+                    });
+                }, 200);
+                setTimeout(() => {
+                    requestAnimationFrame(() => {
+                        closingFrame.classList.remove('is-open');
+                    });
+                }, 950);
+                setTimeout(() => {
+                    requestAnimationFrame(() => {
+                        closingFrame.classList.remove('is-pressing', 'handle-pressed');
+                    });
+                }, 1600);
+                activeDoorFrame = null;
+            }
+            isDoorAnimating = false;
+        }
+
+        // 3D Coverflow Slider State & Controls
+        let coverflowIndex = 0;
+
+        function updateCoverflow() {
+            const slides = document.querySelectorAll('#coverflowTrack .coverflow-slide');
+            const dots = document.querySelectorAll('#coverflowDots .coverflow-dot');
+            if (!slides.length) return;
+
+            const total = slides.length;
+            slides.forEach((slide, i) => {
+                let offset = i - coverflowIndex;
+                if (offset > total / 2) offset -= total;
+                if (offset < -total / 2) offset += total;
+
+                if (offset === 0) {
+                    slide.classList.add('active');
+                    slide.style.transform = 'translateX(0) scale(1) rotateY(0deg)';
+                    slide.style.zIndex = '10';
+                    slide.style.opacity = '1';
+                    slide.style.visibility = 'visible';
+                } else if (offset < 0) {
+                    slide.classList.remove('active');
+                    slide.style.transform = 'translateX(-220px) scale(0.82) rotateY(32deg)';
+                    slide.style.zIndex = '1';
+                    slide.style.opacity = '0.75';
+                    slide.style.visibility = 'visible';
+                } else {
+                    slide.classList.remove('active');
+                    slide.style.transform = 'translateX(220px) scale(0.82) rotateY(-32deg)';
+                    slide.style.zIndex = '1';
+                    slide.style.opacity = '0.75';
+                    slide.style.visibility = 'visible';
+                }
+            });
+
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === coverflowIndex));
+        }
+
+        function initCoverflowSlider() {
+            coverflowIndex = 0;
+            updateCoverflow();
+
+            const prevBtn = document.getElementById('coverflowPrevBtn');
+            const nextBtn = document.getElementById('coverflowNextBtn');
+            const stage = document.getElementById('coverflowStage');
+            const slides = document.querySelectorAll('#coverflowTrack .coverflow-slide');
+            const dots = document.querySelectorAll('#coverflowDots .coverflow-dot');
+
+            if (prevBtn) {
+                prevBtn.onclick = () => {
+                    coverflowIndex = (coverflowIndex - 1 + slides.length) % slides.length;
+                    updateCoverflow();
+                };
+            }
+
+            if (nextBtn) {
+                nextBtn.onclick = () => {
+                    coverflowIndex = (coverflowIndex + 1) % slides.length;
+                    updateCoverflow();
+                };
+            }
+
+            dots.forEach((dot) => {
+                dot.onclick = () => {
+                    coverflowIndex = Number(dot.getAttribute('data-dot'));
+                    updateCoverflow();
+                };
+            });
+
+            slides.forEach((slide, i) => {
+                slide.onclick = () => {
+                    if (i === coverflowIndex) {
+                        const img = slide.querySelector('img');
+                        if (img) openLightbox(img.src, img.alt);
+                    } else {
+                        coverflowIndex = i;
+                        updateCoverflow();
+                    }
+                };
+            });
+
+            if (stage) {
+                let touchStartX = 0;
+                stage.ontouchstart = (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                };
+                stage.ontouchend = (e) => {
+                    const touchEndX = e.changedTouches[0].screenX;
+                    const diff = touchStartX - touchEndX;
+                    if (Math.abs(diff) > 40) {
+                        if (diff > 0) {
+                            coverflowIndex = (coverflowIndex + 1) % slides.length;
+                        } else {
+                            coverflowIndex = (coverflowIndex - 1 + slides.length) % slides.length;
+                        }
+                        updateCoverflow();
+                    }
+                };
+            }
+        }
+
+        // 6. Creative Portfolio Filter Logic inside Room 03
+        document.getElementById('roomExtra').addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (btn) {
+                const container = document.getElementById('roomExtra');
+                container.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+                container.querySelectorAll('.creative-item').forEach((item) => {
+                    if (filter === 'all' || item.dataset.kind === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+                return;
+            }
+
+            const thumb = e.target.closest('.creative-thumb');
+            if (thumb) {
+                const img = thumb.querySelector('img');
+                if (img) {
+                    openLightbox(img.src, img.alt);
+                }
+            }
+        });
+
+        // Click-to-Zoom Lightbox Controls
+        const lightboxOverlay = document.getElementById('lightboxOverlay');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+        function openLightbox(src, alt) {
+            lightboxImg.src = src;
+            lightboxImg.alt = alt || 'Creative Design Preview';
+            lightboxCaption.textContent = alt || '';
+            lightboxOverlay.classList.add('active');
+        }
+
+        function closeLightbox() {
+            lightboxOverlay.classList.remove('active');
+        }
+
+        lightboxCloseBtn.addEventListener('click', closeLightbox);
+        lightboxOverlay.addEventListener('click', (e) => {
+            if (e.target === lightboxOverlay) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightboxOverlay.classList.contains('active')) {
+                closeLightbox();
+            }
+        });
+
+        // 7. Sticky Timeline Resume Logic
+        document.addEventListener("DOMContentLoaded", () => {
+            const timeline = document.querySelector(".timeline");
+            const timelineItems = Array.from(document.querySelectorAll(".timeline-item"));
+            const stickyYear = document.getElementById("sticky-year");
+            const stickyDate = document.getElementById("sticky-date");
+            const stickyCounter = document.getElementById("sticky-counter");
+            const dateCounterBox = document.getElementById("date-counter-box");
+            const slidingDot = document.getElementById("sliding-dot");
+            const timelineProgress = document.getElementById("timeline-progress");
+
+            if (!timeline || !timelineItems.length || !slidingDot || !timelineProgress) return;
+
+            let activeTimelineIdx = 0;
+            let ticking = false;
+
+            function setActiveTimelineItem(index) {
+                const target = timelineItems[index];
+                if (!target) return;
+
+                timelineItems.forEach((item, i) => {
+                    item.classList.toggle("active", i === index);
+                });
+
+                if (index !== activeTimelineIdx) {
+                    activeTimelineIdx = index;
+                    const newYear = target.getAttribute("data-year");
+                    const newDate = target.getAttribute("data-date");
+                    const newCounter = target.getAttribute("data-index");
+
+                    stickyYear.classList.add("fade-update");
+                    dateCounterBox.classList.add("fade-update");
+
+                    setTimeout(() => {
+                        stickyYear.textContent = newYear;
+                        stickyDate.textContent = newDate;
+                        stickyCounter.textContent = newCounter;
+                        stickyYear.classList.remove("fade-update");
+                        dateCounterBox.classList.remove("fade-update");
+                    }, 120);
+                }
+            }
+
+            function updateTimelineOnScroll() {
+                const triggerY = window.innerHeight * 0.42;
+                const timelineRect = timeline.getBoundingClientRect();
+                const maxHeight = timeline.offsetHeight;
+                const dotRadius = 8;
+
+                const rawProgress = triggerY - timelineRect.top;
+                const progressPx = Math.max(0, Math.min(maxHeight, rawProgress));
+                const dotY = Math.max(0, Math.min(maxHeight - dotRadius * 2, progressPx - dotRadius));
+
+                timelineProgress.style.height = progressPx + "px";
+                slidingDot.style.transform = `translate3d(0, ${dotY}px, 0)`;
+
+                let activeIdx = 0;
+                for (let i = 0; i < timelineItems.length; i++) {
+                    const rect = timelineItems[i].getBoundingClientRect();
+                    if (rect.top <= triggerY) {
+                        activeIdx = i;
+                    }
+                }
+
+                setActiveTimelineItem(activeIdx);
+                ticking = false;
+            }
+
+            window.addEventListener("scroll", () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateTimelineOnScroll);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            timelineItems.forEach((item, index) => {
+                item.addEventListener("click", () => {
+                    setActiveTimelineItem(index);
+                    item.scrollIntoView({ behavior: "smooth", block: "center" });
+                });
+            });
+
+            window.addEventListener("resize", () => {
+                window.requestAnimationFrame(updateTimelineOnScroll);
+            });
+
+            updateTimelineOnScroll();
+        });
+
+        // 8. Slide-Out Hamburger Menu & Bento Tools Modal Logic
+        const openMenuBtn = document.getElementById('openMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const navOverlay = document.getElementById('navOverlay');
+        const navDrawer = document.getElementById('navDrawer');
+        const toolsModal = document.getElementById('toolsModal');
+        const closeToolsModalBtn = document.getElementById('closeToolsModalBtn');
+
+        function openNavDrawer() {
+            navOverlay.classList.add('active');
+            navDrawer.classList.add('active');
+        }
+
+        function closeNavDrawer() {
+            navOverlay.classList.remove('active');
+            navDrawer.classList.remove('active');
+        }
+
+        function openToolsModal() {
+            toolsModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeToolsModal() {
+            toolsModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        openMenuBtn.addEventListener('click', openNavDrawer);
+        closeMenuBtn.addEventListener('click', closeNavDrawer);
+        navOverlay.addEventListener('click', closeNavDrawer);
+        closeToolsModalBtn.addEventListener('click', closeToolsModal);
+        toolsModal.addEventListener('click', (e) => {
+            if (e.target === toolsModal) closeToolsModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && toolsModal.classList.contains('active')) {
+                closeToolsModal();
+            }
+        });
+
+        // Bento Tools Filter Pills
+        document.getElementById('toolsFilterRow').addEventListener('click', (e) => {
+            const pill = e.target.closest('.tools-filter-pill');
+            if (!pill) return;
+
+            document.querySelectorAll('.tools-filter-pill').forEach((p) => p.classList.remove('active'));
+            pill.classList.add('active');
+
+            const cat = pill.getAttribute('data-tool-filter');
+            document.querySelectorAll('.tool-bento-card').forEach((card) => {
+                if (cat === 'all' || card.getAttribute('data-tool-cat') === cat) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+
+        document.querySelectorAll('.nav-link-item').forEach((link) => {
+            link.addEventListener('click', (e) => {
+                const target = link.getAttribute('data-nav');
+                closeNavDrawer();
+
+                if (target === 'home') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (target === 'graphic' || target === 'creative') {
+                    e.preventDefault();
+                    document.getElementById('doorsSection').scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(() => goToDoor(2), 350);
+                } else if (target === 'about') {
+                    e.preventDefault();
+                    document.getElementById('experienceSection').scrollIntoView({ behavior: 'smooth' });
+                } else if (target === 'tools') {
+                    e.preventDefault();
+                    openToolsModal();
+                } else if (target === 'contact') {
+                    e.preventDefault();
+                    document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // 9. Sticky Scroll-Stacking Services Cards Logic
+        (function () {
+            const cards = Array.from(document.querySelectorAll('.service-card'));
+            if (!cards.length) return;
+            const stepOffset = 12;
+
+            cards.forEach((card, index) => {
+                card.style.top = `calc(18vh + ${index * stepOffset}px)`;
+                card.style.zIndex = index + 1;
+            });
+
+            let ticking = false;
+
+            function updateCards() {
+                cards.forEach((card, index) => {
+                    const nextCard = cards[index + 1];
+                    if (!nextCard) {
+                        card.style.transform = 'scale(1)';
+                        card.style.filter = 'blur(0px)';
+                        card.style.opacity = '1';
+                        return;
+                    }
+
+                    const cardRect = card.getBoundingClientRect();
+                    const nextRect = nextCard.getBoundingClientRect();
+                    const overlap = cardRect.bottom - nextRect.top;
+
+                    if (overlap <= 0) {
+                        card.style.transform = 'scale(1)';
+                        card.style.filter = 'blur(0px)';
+                        card.style.opacity = '1';
+                        return;
+                    }
+
+                    const progress = Math.max(0, Math.min(1, overlap / cardRect.height));
+                    const scale = 1 - progress * 0.08;
+                    const blur = progress * 5;
+                    const opacity = 1 - progress * 0.55;
+
+                    card.style.transform = `scale(${scale.toFixed(3)})`;
+                    card.style.filter = `blur(${blur.toFixed(2)}px)`;
+                    card.style.opacity = opacity.toFixed(3);
+                });
+
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateCards);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateCards);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            updateCards();
+        })();
+
+        // 10. Contact & Enquiry Modal Logic
+        (function () {
+            const contactModal = document.getElementById('contactModal');
+            const openContactBtn = document.getElementById('openContactModalBtn');
+            const closeContactBtn = document.getElementById('closeContactModalBtn');
+            const enquiryForm = document.getElementById('enquiryForm');
+            const enquirySuccess = document.getElementById('enquirySuccess');
+
+            function openContactModal() {
+                contactModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeContactModal() {
+                contactModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            if (openContactBtn) openContactBtn.addEventListener('click', openContactModal);
+            if (closeContactBtn) closeContactBtn.addEventListener('click', closeContactModal);
+
+            contactModal.addEventListener('click', (e) => {
+                if (e.target === contactModal) closeContactModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && contactModal.classList.contains('active')) {
+                    closeContactModal();
+                }
+            });
+
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const submitBtn = enquiryForm.querySelector('.enquiry-submit');
+                    const originalBtnHtml = submitBtn.innerHTML;
+                    const nameVal = document.getElementById('enquiryName').value.trim();
+                    const emailVal = document.getElementById('enquiryEmail').value.trim();
+                    const serviceVal = document.getElementById('enquiryService').value;
+                    const messageVal = document.getElementById('enquiryMessage').value.trim();
+
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Sending...';
+                    enquirySuccess.classList.remove('visible');
+
+                    try {
+                        const response = await fetch('https://formsubmit.co/ajax/Pramaniksubo@gmail.com', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: nameVal,
+                                email: emailVal,
+                                service: serviceVal,
+                                message: messageVal,
+                                _subject: `New Project Enquiry from ${nameVal}`
+                            })
+                        });
+
+                        const result = await response.json();
+                        if (response.ok && (result.success === 'true' || result.success === true)) {
+                            enquirySuccess.style.background = 'rgba(52, 199, 89, 0.12)';
+                            enquirySuccess.style.borderColor = 'rgba(52, 199, 89, 0.35)';
+                            enquirySuccess.style.color = '#4ade80';
+                            enquirySuccess.textContent = "Thanks! Your enquiry has been sent to Subo. I'll get back to you within 24 hours.";
+                            enquirySuccess.classList.add('visible');
+                            enquiryForm.reset();
+                        } else {
+                            throw new Error('Submission failed');
+                        }
+                    } catch (err) {
+                        enquirySuccess.style.background = 'rgba(239, 68, 68, 0.12)';
+                        enquirySuccess.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+                        enquirySuccess.style.color = '#f87171';
+                        enquirySuccess.textContent = 'Could not send right now. Please try again or email Pramaniksubo@gmail.com directly.';
+                        enquirySuccess.classList.add('visible');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnHtml;
+                        setTimeout(() => {
+                            enquirySuccess.classList.remove('visible');
+                        }, 6000);
+                    }
+                });
+            }
+        })();
+
+        // 11. Hanging Light Bulb Dark Mode Toggle Physics
+        (function () {
+            const bulbDrop = document.getElementById('bulbDrop');
+            const bulbSwing = document.getElementById('bulbSwing');
+            const bulbPull = document.getElementById('bulbPull');
+            const bulbSocket = document.querySelector('.bulb-socket');
+            const bulbCordPath = document.getElementById('bulbCordPath');
+
+            if (!bulbDrop || !bulbSwing || !bulbPull || !bulbSocket || !bulbCordPath) return;
+
+            const state = {
+                entryDelay: 0.35,
+                elapsed: 0,
+                lastTime: null,
+                dropY: -260,
+                dropVel: 0,
+                angle: -14,
+                angleVel: 0,
+                pullY: 0,
+                pullVel: 0,
+                cordBend: 0,
+                cordBendVel: 0
+            };
+
+            function resetPhysics() {
+                state.elapsed = 0;
+                state.lastTime = null;
+                state.dropY = -260;
+                state.dropVel = 0;
+                state.angle = -14;
+                state.angleVel = 0;
+                state.pullY = 0;
+                state.pullVel = 0;
+                state.cordBend = 0;
+                state.cordBendVel = 0;
+
+                bulbDrop.style.opacity = '0';
+                bulbDrop.style.transform = `translate3d(0, ${state.dropY}px, 0)`;
+                bulbSwing.style.transform = `rotate(${state.angle}deg)`;
+                bulbPull.style.transform = `translate3d(0, 0, 0)`;
+                bulbCordPath.setAttribute('d', 'M 0 -20 Q 0 -20 0 -20');
+            }
+
+            function animate(now) {
+                if (state.lastTime === null) {
+                    state.lastTime = now;
+                }
+                const dt = Math.min((now - state.lastTime) / 1000, 0.05);
+                state.lastTime = now;
+                state.elapsed += dt;
+
+                if (state.elapsed >= state.entryDelay) {
+                    const activeTime = state.elapsed - state.entryDelay;
+
+                    const opacity = Math.min(1, activeTime / 0.22);
+                    bulbDrop.style.opacity = opacity.toFixed(3);
+
+                    // 1. Spring-damped vertical drop
+                    const dropStiffness = 155;
+                    const dropDamping = 7.5;
+                    const dropAccel = -dropStiffness * state.dropY - dropDamping * state.dropVel;
+                    state.dropVel += dropAccel * dt;
+                    state.dropY += state.dropVel * dt;
+                    bulbDrop.style.transform = `translate3d(0, ${state.dropY.toFixed(2)}px, 0)`;
+
+                    // 2. Continuous damped pendulum blending into gentle sine-wave idle sway
+                    const idleTarget = Math.sin(activeTime * 1.55) * 3.6;
+                    const swingStiffness = 22;
+                    const swingDamping = 1.8;
+                    const angleAccel = -swingStiffness * (state.angle - idleTarget) - swingDamping * state.angleVel;
+                    state.angleVel += angleAccel * dt;
+                    state.angle += state.angleVel * dt;
+                    bulbSwing.style.transform = `rotate(${state.angle.toFixed(3)}deg)`;
+
+                    // 3. Tactile pull-and-rebound spring on click
+                    const pullStiffness = 240;
+                    const pullDamping = 9.5;
+                    const pullAccel = -pullStiffness * state.pullY - pullDamping * state.pullVel;
+                    state.pullVel += pullAccel * dt;
+                    state.pullY += state.pullVel * dt;
+                    bulbPull.style.transform = `translate3d(0, ${state.pullY.toFixed(2)}px, 0)`;
+
+                    // 4. Dynamic cord bend when rebounding upward
+                    let targetBend = 0;
+                    if (activeTime > 0.25) {
+                        const upwardSlack = Math.max(0, -(state.dropY + state.pullY));
+                        const upwardVel = Math.max(0, -(state.dropVel + state.pullVel)) * 0.07;
+                        const bendDir = state.angle >= 0 ? 1 : -1;
+                        targetBend = Math.min(54, upwardSlack * 3.2 + upwardVel) * bendDir;
+                    }
+                    const bendStiffness = 190;
+                    const bendDamping = 13;
+                    const bendAccel = -bendStiffness * (state.cordBend - targetBend) - bendDamping * state.cordBendVel;
+                    state.cordBendVel += bendAccel * dt;
+                    state.cordBend += state.cordBendVel * dt;
+
+                    const dropRect = bulbDrop.getBoundingClientRect();
+                    const socketRect = bulbSocket.getBoundingClientRect();
+                    const anchorX = dropRect.left + dropRect.width / 2;
+                    const endX = socketRect.left + socketRect.width / 2;
+                    const endY = socketRect.top + 2;
+                    const midX = (anchorX + endX) / 2 + state.cordBend;
+                    const midY = (-20 + endY) / 2;
+
+                    bulbCordPath.setAttribute(
+                        'd',
+                        `M ${anchorX.toFixed(2)} -20 Q ${midX.toFixed(2)} ${midY.toFixed(2)} ${endX.toFixed(2)} ${endY.toFixed(2)}`
+                    );
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            bulbDrop.addEventListener('mouseenter', () => {
+                state.angleVel += state.angle >= 0 ? -28 : 28;
+            });
+
+            bulbDrop.addEventListener('click', () => {
+                requestAnimationFrame(() => {
+                    document.body.classList.toggle('dark-mode');
+                });
+                state.pullVel = 240;
+                state.angleVel += (Math.random() > 0.5 ? 1 : -1) * 35;
+            });
+
+            resetPhysics();
+            requestAnimationFrame(animate);
+        })();
+
+        // 12. Scroll-Triggered Magic Reveal for "Knock, knock. Open the door."
+        (function () {
+            const knockContainer = document.querySelector('.knock-text-container');
+            if (!knockContainer) return;
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            knockContainer.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+
+                observer.observe(knockContainer);
+            } else {
+                knockContainer.classList.add('is-visible');
+            }
+        })();
+
+        // 13. Buttery-Smooth Wheel Scroll Interpolation (Non-Intrusive)
+        (function () {
+            if ('ontouchstart' in window && navigator.maxTouchPoints > 0) return;
+
+            let currentY = window.scrollY;
+            let targetY = window.scrollY;
+            let isScrolling = false;
+            const ease = 0.1;
+
+            function getMaxScroll() {
+                return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            }
+
+            function smoothScrollLoop() {
+                currentY += (targetY - currentY) * ease;
+                window.scrollTo(0, currentY);
+
+                if (Math.abs(targetY - currentY) > 0.5) {
+                    requestAnimationFrame(smoothScrollLoop);
+                } else {
+                    window.scrollTo(0, targetY);
+                    currentY = targetY;
+                    isScrolling = false;
+                }
+            }
+
+            window.addEventListener('wheel', (e) => {
+                if (document.body.style.overflow === 'hidden') return;
+                if (e.target.closest('.room-view, .tools-modal, .contact-modal, .wall')) return;
+
+                e.preventDefault();
+                if (!isScrolling) {
+                    currentY = window.scrollY;
+                    targetY = window.scrollY;
+                }
+
+                targetY = Math.max(0, Math.min(getMaxScroll(), targetY + e.deltaY));
+
+                if (!isScrolling) {
+                    isScrolling = true;
+                    requestAnimationFrame(smoothScrollLoop);
+                }
+            }, { passive: false });
+
+            window.addEventListener('scroll', () => {
+                if (!isScrolling) {
+                    currentY = window.scrollY;
+                    targetY = window.scrollY;
+                }
+            }, { passive: true });
+        })();
+
+        // 14. Opening Intro Screen (#introScreen) Logic
+        (function () {
+            const introScreen = document.getElementById('introScreen');
+            const portfolioWrapper = document.getElementById('portfolioWrapper');
+            const introTitle = document.getElementById('introTitle');
+            const enterBtn = document.getElementById('enterBtn');
+            if (!introScreen || !portfolioWrapper || !introTitle || !enterBtn) return;
+
+            const word = 'designer.';
+            let autoTimer = null;
+
+            function buildTitle() {
+                introTitle.innerHTML = '';
+                [...word].forEach((letter, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'char';
+                    span.textContent = letter;
+                    span.style.transitionDelay = `${i * 45}ms`;
+                    introTitle.appendChild(span);
+                });
+                const bar = document.createElement('span');
+                bar.className = 'cursor-bar';
+                introTitle.appendChild(bar);
+            }
+
+            function revealPortfolio() {
+                clearTimeout(autoTimer);
+                introScreen.style.pointerEvents = 'none';
+
+                let settled = false;
+                function finishReveal() {
+                    if (settled) return;
+                    settled = true;
+                    introScreen.style.display = 'none';
+                    portfolioWrapper.classList.add('portal-settled');
+                    portfolioWrapper.removeEventListener('transitionend', onTransitionEnd);
+                }
+
+                function onTransitionEnd(e) {
+                    if (e.target === portfolioWrapper && e.propertyName === 'clip-path') {
+                        finishReveal();
+                    }
+                }
+
+                portfolioWrapper.addEventListener('transitionend', onTransitionEnd);
+
+                // 250ms paint buffer before expanding the Center-Outward Portal
+                setTimeout(() => {
+                    requestAnimationFrame(() => {
+                        portfolioWrapper.classList.add('portal-open');
+                    });
+                }, 250);
+
+                setTimeout(finishReveal, 1050);
+            }
+
+            enterBtn.addEventListener('click', revealPortfolio);
+
+            buildTitle();
+            setTimeout(() => {
+                introScreen.classList.add('is-playing');
+                autoTimer = setTimeout(revealPortfolio, 1250);
+            }, 250);
+        })();
+    </script>
+</body>
+</html>
